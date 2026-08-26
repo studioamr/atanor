@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ESTOA · El pórtico diario</title>
+<meta name="description" content="Una meditación estoica cada amanecer, la dicotomía del control aplicada a tus preocupaciones reales y el examen vespertino de Séneca. Forjada de Marco Aurelio, Aristóteles y Platón.">
+<meta name="theme-color" content="#131e4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../forge.css">
+<style>
+  :root{ --rc:#3fae6a; --rc-t:#6fd096; }
+  .med-quote{font-size:21px;font-style:italic;line-height:1.5;color:var(--ink)}
+  .med-author{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--rc-t);margin-top:12px;font-weight:600}
+  .worry{border:1px solid var(--line-soft);border-radius:14px;background:var(--card);padding:16px 18px;margin-bottom:12px}
+  .worry .w-text{font-size:16.5px}
+  .worry.released .w-text{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(242,239,228,.35)}
+  .worry .w-verdict{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-top:8px}
+  .worry .w-verdict.mine{color:var(--rc-t)}
+  .worry .w-verdict.not{color:var(--ink3)}
+  .worry .w-action{font-size:15px;color:var(--ink2);margin-top:6px}
+  .split-row{display:flex;gap:10px;margin-top:12px}
+  .split-row .btn{flex:1}
+  .exam-q{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:8px}
+  .exam-q small{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:14px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<svg id="stars" aria-hidden="true"></svg>
+<div class="rainbow"></div>
+<div class="wrap">
+
+  <header class="crown">
+    <a class="homelink" href="../">← Atanor</a>
+    <div class="orb-big">◫</div>
+    <h1>ESTOA</h1>
+    <div class="sub">El pórtico diario · <b>Bloque V · Filosofía</b></div>
+  </header>
+
+  <nav class="rooms" aria-label="Secciones">
+    <button class="room active" data-room="amanecer"><span class="g">☉</span>Amanecer</button>
+    <button class="room" data-room="filtro"><span class="g">⚖</span>El Filtro</button>
+    <button class="room" data-room="atardecer"><span class="g">☾</span>Atardecer</button>
+  </nav>
+
+  <!-- ============ AMANECER ============ -->
+  <section class="panel active" id="panel-amanecer">
+    <div class="sec-head">
+      <div class="sec-num" id="medDate"></div>
+      <h2 class="sec-title">La meditación del día</h2>
+    </div>
+    <div class="plate" style="text-align:left;padding:26px 24px">
+      <div class="med-quote" id="medQuote"></div>
+      <div class="med-author" id="medAuthor"></div>
+    </div>
+    <div class="field">
+      <label class="f-label" for="intentInput">Mi intención de hoy<span class="hint">Una sola virtud en acción. Ej.: «Hoy escucho antes de corregir.»</span></label>
+      <input type="text" id="intentInput" placeholder="Hoy voy a…">
+    </div>
+    <button class="btn block" id="btnIntent">Fijar la intención</button>
+    <div class="blocklabel">Intenciones recientes</div>
+    <div id="intentLog"></div>
+  </section>
+
+  <!-- ============ EL FILTRO ============ -->
+  <section class="panel" id="panel-filtro">
+    <div class="sec-head">
+      <div class="sec-num">La dicotomía de Epicteto</div>
+      <h2 class="sec-title">El Filtro</h2>
+      <p class="sec-sub">Buena parte de tu sufrimiento es pelear con lo que no depende de ti. Escribe la preocupación — y pásala por el filtro.</p>
+    </div>
+    <div class="field">
+      <label class="f-label" for="worryInput">¿Qué te pesa ahora?</label>
+      <textarea id="worryInput" rows="2" placeholder="«Que no me respondan / la economía / lo que dijo…»"></textarea>
+    </div>
+    <label class="f-label" style="text-align:center;margin-top:4px">¿Depende de ti?</label>
+    <div class="split-row">
+      <button class="btn" id="btnMine">Sí — es mío</button>
+      <button class="btn ghost" id="btnNotMine">No — lo suelto</button>
+    </div>
+    <div id="actionAsk" class="hidden" style="margin-top:14px">
+      <div class="field">
+        <label class="f-label" for="actionInput">Entonces, ¿qué harás?<span class="hint">Lo que depende de ti merece un verbo, no un pendiente mental.</span></label>
+        <input type="text" id="actionInput" placeholder="«Hoy voy a…»">
+      </div>
+      <button class="btn block" id="btnMineSave">Tomarlo entero</button>
+    </div>
+    <div class="blocklabel">Lo que tomaste</div>
+    <div id="mineList"></div>
+    <div class="blocklabel">Lo que soltaste</div>
+    <div id="releasedList"></div>
+  </section>
+
+  <!-- ============ ATARDECER ============ -->
+  <section class="panel" id="panel-atardecer">
+    <div class="sec-head">
+      <div class="sec-num">El examen de Séneca</div>
+      <h2 class="sec-title">Atardecer</h2>
+      <p class="sec-sub">Séneca se interrogaba cada noche antes de dormir. Tres preguntas — y el día queda en paz.</p>
+    </div>
+    <div class="streak-plate">
+      <div class="streak-num" id="examStreak">0</div>
+      <div class="streak-label">atardeceres<br>examinados</div>
+    </div>
+    <div id="examForm">
+      <div class="field">
+        <div class="exam-q">¿Qué hice mal hoy? <small>Sin flagelo: solo el dato, como médico que se revisa.</small></div>
+        <textarea id="exBad" rows="2" placeholder="…"></textarea>
+      </div>
+      <div class="field">
+        <div class="exam-q">¿Qué hice bien? <small>La virtud también se registra, o se olvida.</small></div>
+        <textarea id="exGood" rows="2" placeholder="…"></textarea>
+      </div>
+      <div class="field">
+        <div class="exam-q">¿Qué dejé sin terminar? <small>Mañana lo espera — nómbralo y suéltalo por hoy.</small></div>
+        <textarea id="exLeft" rows="2" placeholder="…"></textarea>
+      </div>
+      <button class="btn block" id="btnExam">Cerrar el día en paz</button>
+    </div>
+    <div id="examDone" class="hidden"></div>
+    <div class="blocklabel">Exámenes anteriores</div>
+    <div id="examLog"></div>
+  </section>
+
+  <footer>
+    <p><em>«No es lo que te pasa: es tu juicio sobre lo que te pasa. Y el juicio es tuyo.»</em> — Epicteto, parafraseado.</p>
+    <p class="fmono">ESTOA · una app de ATANOR · Forjada de: Meditaciones · Ética a Nicómaco · La República<br>Todo vive en tu dispositivo</p>
+    <div class="rainbow"></div>
+  </footer>
+</div>
+
+<script src="../forge.js"></script>
+<script>
+const {S, save} = makeStore("atanor.estoa.v1", {intents:[], worries:[], exams:[]});
+
+/* banco de meditaciones — dominio público, parafraseadas */
+const MEDS = [
+  {q:"Al despertar, di: hoy me cruzaré con gente entrometida, ingrata, soberbia. No podrán dañarme, porque lo feo es de ellos — y lo mío es mi respuesta.", a:"Marco Aurelio · Meditaciones II"},
+  {q:"La felicidad de tu vida depende de la calidad de tus pensamientos.", a:"Marco Aurelio · Meditaciones"},
+  {q:"No actúes como si fueras a vivir diez mil años. La muerte pende sobre ti: mientras vives, mientras puedes — sé bueno.", a:"Marco Aurelio · Meditaciones IV"},
+  {q:"¿Te estorba lo externo? No es lo externo: es tu juicio sobre ello. Y ese juicio puedes borrarlo ahora mismo.", a:"Marco Aurelio · Meditaciones VIII"},
+  {q:"El mejor modo de defenderte es no parecerte al que te ofende.", a:"Marco Aurelio · Meditaciones VI"},
+  {q:"Amanece: y hay quien se queja de que le toca trabajar. ¿Naciste para acurrucarte — o para obra de ser humano?", a:"Marco Aurelio · Meditaciones V"},
+  {q:"Lo que no depende de ti: el cuerpo, la fama, el mando, la opinión ajena. Lo que sí: tu juicio, tu impulso, tu deseo, tu rechazo. Confundirlos es la fuente de todo lamento.", a:"Epicteto · Enquiridión I"},
+  {q:"No pidas que las cosas sucedan como quieres: quiere que sucedan como suceden, y tu vida fluirá.", a:"Epicteto · Enquiridión VIII"},
+  {q:"Nadie te hiere: te hiere tu opinión de que te hirieron. Retira la opinión y la herida no encuentra dónde entrar.", a:"Epicteto · Enquiridión"},
+  {q:"Primero dite a ti mismo qué quieres ser; después haz lo que tengas que hacer.", a:"Epicteto · Discursos"},
+  {q:"No es que tengamos poco tiempo: es que perdemos mucho. La vida es larga si sabes usarla.", a:"Séneca · Sobre la brevedad de la vida"},
+  {q:"Sufre más de lo necesario quien sufre antes de lo necesario.", a:"Séneca · Cartas a Lucilio"},
+  {q:"Cada noche me interrogo: ¿qué mal curaste hoy? ¿a qué vicio te opusiste? ¿en qué eres mejor? La ira se apaga cuando sabe que cada día comparece ante el juez.", a:"Séneca · Sobre la ira III"},
+  {q:"Ningún viento es favorable para el que no sabe a qué puerto va.", a:"Séneca · Cartas a Lucilio"},
+  {q:"La dificultad fortalece la mente como el trabajo al cuerpo.", a:"Séneca · Cartas a Lucilio"},
+  {q:"No eres bueno por naturaleza: te vuelves bueno haciendo cosas buenas, una y otra vez. La virtud es un hábito, no un talento.", a:"Aristóteles · Ética a Nicómaco II"},
+  {q:"Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto: es una costumbre.", a:"Aristóteles, según Durant"},
+  {q:"El valiente no es el que no siente miedo, sino el que actúa bien sintiéndolo: el punto medio entre la temeridad y la cobardía.", a:"Aristóteles · Ética a Nicómaco III"},
+  {q:"Quien más desea el poder suele ser quien peor lo usa: el mejor gobernante es el que gobierna por servicio, no por hambre.", a:"Platón · La República"},
+  {q:"La peor de las prisiones: la caverna en la que confundes las sombras con el mundo. Voltéate. Camina hacia la luz aunque duela a los ojos.", a:"Platón · La República VII"},
+  {q:"Retírate a tu propia alma cuando quieras: no hay retiro más tranquilo que el interior de uno mismo bien ordenado.", a:"Marco Aurelio · Meditaciones IV"},
+  {q:"Deja de discutir qué es un hombre bueno. Sé uno.", a:"Marco Aurelio · Meditaciones X"},
+  {q:"Si algo te resulta difícil, no pienses que es imposible para el ser humano; piensa que si es posible para el ser humano, también lo es para ti.", a:"Marco Aurelio · Meditaciones VI"},
+  {q:"De cada cosa pregunta: ¿qué es en sí misma, desnuda? ¿qué dura? ¿qué me exige? La mitad del miedo muere en el examen.", a:"Marco Aurelio · Meditaciones VIII"}
+];
+const dayOfYear = (() => { const n=new Date(), s=new Date(n.getFullYear(),0,0); return Math.floor((n-s)/864e5); })();
+const med = MEDS[dayOfYear % MEDS.length];
+$("medQuote").textContent = "«"+med.q+"»";
+$("medAuthor").textContent = med.a;
+$("medDate").textContent = fmtKey(todayK()).toUpperCase();
+
+/* intención */
+function renderIntents(){
+  const today = S.intents.find(i=>i.day===todayK());
+  $("intentInput").value = today ? today.text : "";
+  $("btnIntent").textContent = today ? "Reescribir la intención" : "Fijar la intención";
+  $("intentLog").innerHTML = S.intents.length ? S.intents.slice(0,10).map(i=>`
+    <div class="card" style="padding:12px 16px"><div class="c-head"><span style="font-size:15.5px;font-style:italic">«${esc(i.text)}»</span><span class="c-meta">${i.day===todayK()?"HOY":i.day}</span></div></div>`).join("")
+    : `<p class="empty">El pórtico abre con una intención. Fija la primera.</p>`;
+}
+$("btnIntent").addEventListener("click", ()=>{
+  const t = $("intentInput").value.trim();
+  if(!t){ $("intentInput").focus(); return; }
+  S.intents = S.intents.filter(i=>i.day!==todayK());
+  S.intents.unshift({day:todayK(), text:t, createdAt:Date.now()});
+  save(); renderIntents();
+});
+
+/* filtro */
+let pendingWorry = null;
+$("btnMine").addEventListener("click", ()=>{
+  const w = $("worryInput").value.trim();
+  if(!w){ $("worryInput").focus(); return; }
+  pendingWorry = w;
+  $("actionAsk").classList.remove("hidden");
+  $("actionInput").focus();
+});
+$("btnMineSave").addEventListener("click", ()=>{
+  const a = $("actionInput").value.trim();
+  if(!a){ $("actionInput").focus(); return; }
+  S.worries.unshift({id:Date.now(), text:pendingWorry, mine:true, action:a, done:false, createdAt:Date.now()});
+  save();
+  pendingWorry = null;
+  $("worryInput").value=""; $("actionInput").value="";
+  $("actionAsk").classList.add("hidden");
+  renderWorries();
+});
+$("btnNotMine").addEventListener("click", ()=>{
+  const w = $("worryInput").value.trim();
+  if(!w){ $("worryInput").focus(); return; }
+  S.worries.unshift({id:Date.now(), text:w, mine:false, createdAt:Date.now()});
+  save();
+  $("worryInput").value="";
+  renderWorries();
+});
+function renderWorries(){
+  const mine = S.worries.filter(w=>w.mine);
+  const rel = S.worries.filter(w=>!w.mine);
+  $("mineList").innerHTML = mine.length ? mine.slice(0,12).map(w=>`
+    <div class="worry">
+      <div class="w-text">${esc(w.text)}</div>
+      <div class="w-verdict mine">Depende de mí</div>
+      <div class="w-action">→ ${esc(w.action)}</div>
+      <div class="c-foot"><label style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);cursor:pointer"><input type="checkbox" data-done="${w.id}" ${w.done?"checked":""} style="accent-color:var(--rc);margin-right:6px">hecho</label><button class="card-x" data-del="${w.id}">✕</button></div>
+    </div>`).join("") : `<p class="empty">Nada tomado aún.</p>`;
+  $("releasedList").innerHTML = rel.length ? rel.slice(0,12).map(w=>`
+    <div class="worry released">
+      <div class="w-text">${esc(w.text)}</div>
+      <div class="w-verdict not">No dependía de mí — soltada el ${fmtDate(w.createdAt)}</div>
+      <div class="c-foot"><span></span><button class="card-x" data-del="${w.id}">✕</button></div>
+    </div>`).join("") : `<p class="empty">Todavía cargas todo. Suelta lo que no es tuyo.</p>`;
+  document.querySelectorAll("[data-done]").forEach(c=>{
+    c.addEventListener("change", ()=>{
+      const w = S.worries.find(x=>x.id==c.dataset.done);
+      w.done = c.checked; save();
+    });
+  });
+  document.querySelectorAll("#mineList [data-del], #releasedList [data-del]").forEach(b=>{
+    b.addEventListener("click", ()=>{ S.worries = S.worries.filter(x=>x.id!=b.dataset.del); save(); renderWorries(); });
+  });
+}
+
+/* atardecer */
+function renderExam(){
+  const days = new Set(S.exams.map(e=>e.day));
+  $("examStreak").textContent = streakOf(days);
+  const today = S.exams.find(e=>e.day===todayK());
+  if(today){
+    $("examForm").classList.add("hidden");
+    $("examDone").classList.remove("hidden");
+    $("examDone").innerHTML = `<div class="plate"><div class="p-over">Día examinado</div>
+      <div class="p-quote">«${esc(today.good||"—")}»</div>
+      <div class="p-word" style="margin-top:8px">el día quedó en paz</div>
+      <div class="btn-row"><button class="btn ghost sm" id="btnReExam">Reabrir el examen</button></div></div>`;
+    $("btnReExam").addEventListener("click", ()=>{
+      $("exBad").value = today.bad; $("exGood").value = today.good; $("exLeft").value = today.left;
+      S.exams = S.exams.filter(e=>e.day!==todayK());
+      save(); renderExam();
+    });
+  } else {
+    $("examForm").classList.remove("hidden");
+    $("examDone").classList.add("hidden");
+  }
+  $("examLog").innerHTML = S.exams.filter(e=>e.day!==todayK()).slice(0,7).map(e=>`
+    <div class="card">
+      <div class="c-head"><div class="c-title" style="font-size:15px">${fmtKey(e.day)}</div></div>
+      <p style="font-size:14.5px;color:var(--ink3);margin-top:6px">Mal: ${esc(e.bad||"—")}</p>
+      <p style="font-size:14.5px;color:var(--ink2)">Bien: ${esc(e.good||"—")}</p>
+      <p style="font-size:14.5px;color:var(--ink3)">Quedó: ${esc(e.left||"—")}</p>
+    </div>`).join("") || `<p class="empty">El primer examen se escribe esta noche.</p>`;
+}
+$("btnExam").addEventListener("click", ()=>{
+  const bad=$("exBad").value.trim(), good=$("exGood").value.trim(), left=$("exLeft").value.trim();
+  if(!bad && !good && !left){ $("exBad").focus(); return; }
+  S.exams.unshift({day:todayK(), bad, good, left, createdAt:Date.now()});
+  save();
+  ["exBad","exGood","exLeft"].forEach(id=>$(id).value="");
+  renderExam();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+initRooms();
+renderIntents(); renderWorries(); renderExam();
+</script>
+</body>
+</html>

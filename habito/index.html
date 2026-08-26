@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HÁBITO · El taller del yo</title>
+<meta name="description" content="Diseña hábitos con las cuatro leyes, encuentra el disparador de cada rutina y llega al día 66 sin romper la cadena. Forjada de Clear, Duhigg y Naval.">
+<meta name="theme-color" content="#131e4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../forge.css">
+<style>
+  :root{ --rc:#d43d2a; --rc-t:#ff8a70; }
+  .h-warn{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#ff8a70;margin-top:3px}
+  .grid66{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:12px}
+  .g-cell{aspect-ratio:1;border-radius:4px;background:var(--card-2);border:1px solid var(--line-soft)}
+  .g-cell.on{background:var(--rc);border-color:transparent}
+  .g-cell.miss{background:rgba(224,73,46,.16);border-color:rgba(255,138,112,.35)}
+  .law{border:1px solid var(--line-soft);border-radius:12px;background:var(--bg-deep);padding:14px 16px;margin-bottom:12px}
+  .law .l-tag{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--rc-t);font-weight:600;margin-bottom:8px}
+</style>
+</head>
+<body>
+<svg id="stars" aria-hidden="true"></svg>
+<div class="rainbow"></div>
+<div class="wrap">
+
+  <header class="crown">
+    <a class="homelink" href="../">← Atanor</a>
+    <div class="orb-big">⛓</div>
+    <h1>HÁBITO</h1>
+    <div class="sub">El taller del yo · <b>Bloque I · Personal</b></div>
+  </header>
+
+  <nav class="rooms" aria-label="Secciones">
+    <button class="room active" data-room="hoy"><span class="g">☉</span>Hoy</button>
+    <button class="room" data-room="diseno"><span class="g">⚒</span>Diseño</button>
+    <button class="room" data-room="cadenas"><span class="g">⛓</span>Cadenas</button>
+  </nav>
+
+  <!-- ============ HOY ============ -->
+  <section class="panel active" id="panel-hoy">
+    <div class="plate">
+      <div class="p-over">La regla de la casa</div>
+      <div class="p-quote">«No importa fallar una vez. <b style="color:var(--rc-t)">Nunca falles dos veces seguidas.»</b> — la regla de Clear</div>
+    </div>
+    <div class="statgrid">
+      <div class="stat"><div class="n hot" id="stToday">0/0</div><div class="d">hábitos hoy</div></div>
+      <div class="stat"><div class="n" id="stStreak">0</div><div class="d">racha global</div></div>
+      <div class="stat"><div class="n" id="stBest">0</div><div class="d">mejor cadena viva</div></div>
+    </div>
+    <div class="blocklabel">Las cadenas de hoy</div>
+    <div id="todayList"></div>
+    <p class="fineprint">Un hábito tarda ~66 días en automatizarse (Lally, 2010). Aquí no persigues perfección: persigues no cortar la cadena dos días seguidos.</p>
+  </section>
+
+  <!-- ============ DISEÑO ============ -->
+  <section class="panel" id="panel-diseno">
+    <div class="sec-head">
+      <div class="sec-num">Las cuatro leyes</div>
+      <h2 class="sec-title">Diseña un hábito</h2>
+      <p class="sec-sub">Un hábito no se desea: se <em>diseña</em>. Las cuatro leyes de Clear + el bucle de Duhigg, en un formulario.</p>
+    </div>
+    <div class="field">
+      <label class="f-label" for="hName">El hábito<span class="hint">Con verbo. Ej.: «Leer», «Entrenar», «Escribir».</span></label>
+      <input type="text" id="hName" placeholder="¿Qué vas a hacer casi a diario?">
+    </div>
+    <div class="law">
+      <div class="l-tag">1ª ley · Hazlo obvio (la señal)</div>
+      <div class="field" style="margin-bottom:0">
+        <label class="f-label" for="hCue">Después de… / en donde…<span class="hint">Apilamiento: engancha el hábito a algo que ya haces.</span></label>
+        <input type="text" id="hCue" placeholder="«Después de lavarme los dientes, en el escritorio…»">
+      </div>
+    </div>
+    <div class="law">
+      <div class="l-tag">2ª ley · Hazlo atractivo (la tentación)</div>
+      <div class="field" style="margin-bottom:0">
+        <label class="f-label" for="hTempt">Lo empareja con…<span class="hint">Algo que te gusta y solo pasa mientras lo haces.</span></label>
+        <input type="text" id="hTempt" placeholder="«…con mi café favorito / mi playlist»">
+      </div>
+    </div>
+    <div class="law">
+      <div class="l-tag">3ª ley · Hazlo fácil (los dos minutos)</div>
+      <div class="field" style="margin-bottom:0">
+        <label class="f-label" for="hTwoMin">La versión de 2 minutos<span class="hint">El día que no puedas, esto cuenta como no romper la cadena.</span></label>
+        <input type="text" id="hTwoMin" placeholder="«Leer una página / ponerme los tenis»">
+      </div>
+    </div>
+    <div class="law">
+      <div class="l-tag">4ª ley · Hazlo satisfactorio (la recompensa)</div>
+      <div class="field" style="margin-bottom:0">
+        <label class="f-label" for="hReward">Al terminar…<span class="hint">La recompensa inmediata que cierra el bucle de Duhigg.</span></label>
+        <input type="text" id="hReward" placeholder="«Marco la cadena y me sirvo el desayuno»">
+      </div>
+    </div>
+    <button class="btn block" id="btnForgeHabit">Forjar el hábito</button>
+    <hr class="rule-double">
+    <label class="f-label" style="margin-bottom:14px">Tus hábitos forjados</label>
+    <div id="habitList"></div>
+  </section>
+
+  <!-- ============ CADENAS ============ -->
+  <section class="panel" id="panel-cadenas">
+    <div class="sec-head">
+      <div class="sec-num">La evidencia</div>
+      <h2 class="sec-title">Las cadenas</h2>
+      <p class="sec-sub">Los últimos 66 días de cada hábito. Cada casilla roja es un voto por la persona en la que te estás convirtiendo.</p>
+    </div>
+    <div id="chainsList"></div>
+  </section>
+
+  <footer>
+    <p><em>«Cada acción es un voto por el tipo de persona en que deseas convertirte.»</em> — parafraseando a James Clear.</p>
+    <p class="fmono">HÁBITO · una app de ATANOR · Forjada de: Hábitos Atómicos · El Poder del Hábito · El Almanaque de Naval<br>Todo vive en tu dispositivo</p>
+    <div class="rainbow"></div>
+  </footer>
+</div>
+
+<script src="../forge.js"></script>
+<script>
+const {S, save} = makeStore("atanor.habito.v1", {habits:[]});
+
+/* cadena con la regla nunca-dos-veces: huecos de 1 día no la rompen (pero no suman) */
+function chainLen(log){
+  let d = log[todayK()] ? todayK() : (log[yesterK()] ? yesterK() : null);
+  if(!d) return 0;
+  let n = 0, gaps = 0;
+  while(true){
+    if(log[d]){ n++; gaps = 0; d = addDays(d,-1); }
+    else if(gaps === 0 && log[addDays(d,-1)]){ gaps = 1; d = addDays(d,-1); }
+    else break;
+  }
+  return n;
+}
+const doneToday = h => !!h.log[todayK()];
+const missedYesterday = h => !h.log[yesterK()] && Object.keys(h.log).some(k=>k<yesterK());
+
+function renderToday(){
+  const hs = S.habits;
+  const done = hs.filter(doneToday).length;
+  $("stToday").textContent = done+"/"+hs.length;
+  const globalDays = new Set();
+  hs.forEach(h=>Object.keys(h.log).forEach(k=>globalDays.add(k)));
+  $("stStreak").textContent = streakOf(globalDays);
+  $("stBest").textContent = hs.length ? Math.max(...hs.map(h=>chainLen(h.log))) : 0;
+  if(!hs.length){ $("todayList").innerHTML = `<p class="empty">Aún no forjas ningún hábito. Ve a <b>Diseño</b> y forja el primero con las cuatro leyes.</p>`; return; }
+  $("todayList").innerHTML = hs.map(h=>{
+    const n = chainLen(h.log);
+    const warn = !doneToday(h) && missedYesterday(h);
+    return `<button class="check-item ${doneToday(h)?"on":""}" data-h="${h.id}">
+      <span class="ring"></span>
+      <span>${esc(h.name)}${h.twoMin?`<span style="display:block;font-size:13px;font-style:italic;color:var(--ink3)">mínimo: ${esc(h.twoMin)}</span>`:""}
+        ${warn?`<span class="h-warn">⚠ ayer fallaste — hoy no puedes fallar dos veces</span>`:""}</span>
+      <span class="tail">día ${n} de 66${n>=66?"<br>AUTOMATIZADO":""}</span>
+    </button>`;
+  }).join("");
+  $("todayList").querySelectorAll(".check-item").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const h = S.habits.find(x=>x.id==el.dataset.h);
+      if(h.log[todayK()]) delete h.log[todayK()]; else h.log[todayK()] = true;
+      save(); renderToday(); renderChains();
+    });
+  });
+}
+
+$("btnForgeHabit").addEventListener("click", ()=>{
+  const name = $("hName").value.trim();
+  if(!name){ $("hName").focus(); return; }
+  S.habits.push({
+    id: Date.now(), name,
+    cue: $("hCue").value.trim(), temptation: $("hTempt").value.trim(),
+    twoMin: $("hTwoMin").value.trim(), reward: $("hReward").value.trim(),
+    createdAt: Date.now(), log:{}
+  });
+  save();
+  ["hName","hCue","hTempt","hTwoMin","hReward"].forEach(id=>$(id).value="");
+  renderHabits(); renderToday(); renderChains();
+  window.scrollTo({top:0});
+});
+
+function renderHabits(){
+  const el = $("habitList");
+  if(!S.habits.length){ el.innerHTML = `<p class="empty">El taller está vacío. Forja arriba.</p>`; return; }
+  el.innerHTML = S.habits.map(h=>`
+    <div class="card">
+      <div class="c-head"><div class="c-title">${esc(h.name)}</div><div class="c-meta">${fmtDate(h.createdAt)}</div></div>
+      <div style="font-size:14.5px;color:var(--ink2);margin-top:8px">
+        ${h.cue?`<p>◈ Señal: ${esc(h.cue)}</p>`:""}
+        ${h.temptation?`<p>◈ Tentación: ${esc(h.temptation)}</p>`:""}
+        ${h.twoMin?`<p>◈ 2 minutos: ${esc(h.twoMin)}</p>`:""}
+        ${h.reward?`<p>◈ Recompensa: ${esc(h.reward)}</p>`:""}
+      </div>
+      <div class="c-foot"><span class="c-meta">${Object.keys(h.log).length} días registrados</span><button class="card-x" data-del="${h.id}">Borrar</button></div>
+    </div>`).join("");
+  el.querySelectorAll("[data-del]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      if(confirm("¿Borrar este hábito y toda su cadena?")){
+        S.habits = S.habits.filter(x=>x.id != b.dataset.del);
+        save(); renderHabits(); renderToday(); renderChains();
+      }
+    });
+  });
+}
+
+function renderChains(){
+  const el = $("chainsList");
+  if(!S.habits.length){ el.innerHTML = `<p class="empty">Sin cadenas todavía — se forjan en el taller.</p>`; return; }
+  el.innerHTML = S.habits.map(h=>{
+    const cells = [];
+    for(let i=65;i>=0;i--){
+      const k = addDays(todayK(),-i);
+      const created = dkey(new Date(h.createdAt));
+      const cls = h.log[k] ? "on" : (k>=created && k<todayK() ? "miss" : "");
+      cells.push(`<div class="g-cell ${cls}" title="${k}"></div>`);
+    }
+    const n = chainLen(h.log);
+    return `<div class="card">
+      <div class="c-head"><div class="c-title">${esc(h.name)}</div><div class="c-meta">cadena viva: <b style="color:var(--rc-t)">${n}</b> · total ${Object.keys(h.log).length}</div></div>
+      <div class="grid66">${cells.join("")}</div>
+    </div>`;
+  }).join("");
+}
+
+initRooms();
+renderToday(); renderHabits(); renderChains();
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VÍNCULO · El jardín de tu gente</title>
+<meta name="description" content="Registra el lenguaje de amor de cada persona importante, riega los vínculos antes de que se enfríen y entrena el segundo antes de reaccionar. Forjada de Chapman, Goleman y Fromm.">
+<meta name="theme-color" content="#131e4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../forge.css">
+<style>
+  :root{ --rc:#e0559a; --rc-t:#f08cbe; }
+  .temp{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;border-radius:12px;font-weight:600}
+  .temp.calido{background:rgba(63,174,106,.18);color:#6fd096;border:1px solid rgba(63,174,106,.4)}
+  .temp.tibio{background:rgba(240,160,30,.15);color:#f8c445;border:1px solid rgba(240,160,30,.4)}
+  .temp.frio{background:rgba(91,143,224,.15);color:#8fb5f0;border:1px solid rgba(91,143,224,.4)}
+  .lang-tag{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--rc-t)}
+  .sugg{font-size:14.5px;font-style:italic;color:var(--ink3);margin-top:8px}
+  .sugg b{color:var(--ink2);font-weight:500}
+  .pause-big{
+    display:block;width:100%;appearance:none;cursor:pointer;
+    background:var(--card);border:2px solid var(--rc);border-radius:18px;
+    box-shadow:0 0 0 4px var(--bg-deep), 0 0 0 5px rgba(242,239,228,.28);
+    color:var(--ink);padding:34px 20px;text-align:center;
+    font-family:var(--display);font-size:24px;font-weight:600;
+    transition:transform .12s, filter .15s;
+  }
+  .pause-big:hover{filter:brightness(1.1)}
+  .pause-big:active{transform:scale(.985)}
+  .pause-big small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:15px;color:var(--ink3);margin-top:8px}
+</style>
+</head>
+<body>
+<svg id="stars" aria-hidden="true"></svg>
+<div class="rainbow"></div>
+<div class="wrap">
+
+  <header class="crown">
+    <a class="homelink" href="../">← Atanor</a>
+    <div class="orb-big">❦</div>
+    <h1>VÍNCULO</h1>
+    <div class="sub">El jardín de tu gente · <b>Bloque II · Relacional</b></div>
+  </header>
+
+  <nav class="rooms" aria-label="Secciones">
+    <button class="room active" data-room="personas"><span class="g">❦</span>Personas</button>
+    <button class="room" data-room="riego"><span class="g">☔</span>Riego</button>
+    <button class="room" data-room="pausa"><span class="g">✋</span>La Pausa</button>
+  </nav>
+
+  <!-- ============ PERSONAS ============ -->
+  <section class="panel active" id="panel-personas">
+    <div class="plate">
+      <div class="p-over">La doctrina de Fromm</div>
+      <div class="p-quote">«El amor no es algo que te pasa: <b style="color:var(--rc-t)">es algo que se practica.</b> Como cualquier arte.»</div>
+    </div>
+    <div class="blocklabel">Tu jardín</div>
+    <div id="peopleList"></div>
+    <hr class="rule-double">
+    <label class="f-label" style="margin-bottom:14px">Plantar a alguien</label>
+    <div class="field"><label class="f-label" for="pName">Su nombre</label><input type="text" id="pName" placeholder="¿Quién importa?"></div>
+    <div class="field-row" style="margin-bottom:18px">
+      <div><label class="f-label" for="pRel">Relación</label><input type="text" id="pRel" placeholder="pareja / mamá / socio / amigo…"></div>
+      <div><label class="f-label" for="pDate">Fecha que no se olvida</label><input type="date" id="pDate"></div>
+    </div>
+    <div class="field">
+      <label class="f-label">Su lenguaje del amor <span class="hint">Chapman: ¿cómo RECIBE amor esta persona? (no cómo lo das tú)</span></label>
+      <div class="chip-row" id="langChips"></div>
+    </div>
+    <button class="btn block" id="btnPlant">Plantar en el jardín</button>
+  </section>
+
+  <!-- ============ RIEGO ============ -->
+  <section class="panel" id="panel-riego">
+    <div class="sec-head">
+      <div class="sec-num">El acto, no el sentimiento</div>
+      <h2 class="sec-title">Regar un vínculo</h2>
+      <p class="sec-sub">Un vínculo sin riego se enfría solo — nadie lo decide, solo pasa. Registra cada riego y el jardín te dirá a quién le toca.</p>
+    </div>
+    <div class="field">
+      <label class="f-label" for="wWho">¿A quién regaste?</label>
+      <select id="wWho"></select>
+    </div>
+    <div class="field">
+      <label class="f-label" for="wWhat">¿Qué hiciste?</label>
+      <input type="text" id="wWhat" placeholder="La llamé sin motivo / cena sin teléfonos / le escribí lo que valoro…">
+    </div>
+    <div id="wSuggest"></div>
+    <button class="btn block" id="btnWater" style="margin-top:14px">Registrar el riego</button>
+    <hr class="rule-double">
+    <label class="f-label" style="margin-bottom:14px">Riegos recientes</label>
+    <div id="waterLog"></div>
+  </section>
+
+  <!-- ============ LA PAUSA ============ -->
+  <section class="panel" id="panel-pausa">
+    <div class="sec-head">
+      <div class="sec-num">El segundo de Goleman</div>
+      <h2 class="sec-title">La Pausa</h2>
+      <p class="sec-sub">Antes de decir eso de lo que te vas a arrepentir hay <em>un segundo</em> en el que puedes parar. Ese segundo se entrena — y aquí se cuenta.</p>
+    </div>
+    <div class="streak-plate">
+      <div class="streak-num" id="pauseStreak">0</div>
+      <div class="streak-label">días seguidos<br>ganando la pausa</div>
+    </div>
+    <button class="pause-big" id="btnPause">✋ &nbsp;Hoy gané la pausa
+      <small>Sentí el impulso — respiré — respondí en vez de reaccionar.</small>
+    </button>
+    <div class="field" style="margin-top:16px">
+      <input type="text" id="pauseNote" placeholder="Opcional: ¿en qué momento fue?">
+    </div>
+    <div class="statgrid">
+      <div class="stat"><div class="n hot" id="pToday">0</div><div class="d">pausas hoy</div></div>
+      <div class="stat"><div class="n" id="pTotal">0</div><div class="d">pausas totales</div></div>
+      <div class="stat"><div class="n" id="pWeek">0</div><div class="d">esta semana</div></div>
+    </div>
+    <div class="blocklabel">Últimas pausas ganadas</div>
+    <div id="pauseLog"></div>
+  </section>
+
+  <footer>
+    <p><em>«En el amor inmaduro amas porque necesitas; en el maduro necesitas porque amas.»</em> — Erich Fromm, parafraseado.</p>
+    <p class="fmono">VÍNCULO · una app de ATANOR · Forjada de: Los 5 Lenguajes del Amor · Inteligencia Emocional · El Arte de Amar<br>Todo vive en tu dispositivo</p>
+    <div class="rainbow"></div>
+  </footer>
+</div>
+
+<script src="../forge.js"></script>
+<script>
+const {S, save} = makeStore("atanor.vinculo.v1", {people:[], waters:[], pauses:[]});
+
+const LANGS = [
+  {id:"palabras", label:"Palabras", ideas:["escríbele exactamente qué valoras de ella/él","dile en voz alta lo que hace bien — hoy"]},
+  {id:"tiempo", label:"Tiempo", ideas:["un café sin teléfono vale doble","caminata juntos, sin destino ni prisa"]},
+  {id:"regalos", label:"Regalos", ideas:["algo pequeño que diga «pensé en ti»","tráele su antojo sin que lo pida"]},
+  {id:"actos", label:"Actos", ideas:["resuélvele algo pendiente sin anunciar nada","hazte cargo de lo que siempre le toca"]},
+  {id:"contacto", label:"Contacto", ideas:["un abrazo más largo de lo normal","siéntate cerca, sin agenda"]}
+];
+let pickedLang = null;
+
+/* chips de lenguaje */
+$("langChips").innerHTML = LANGS.map(l=>`<button class="chip" data-lang="${l.id}">${l.label}</button>`).join("");
+$("langChips").querySelectorAll(".chip").forEach(c=>{
+  c.addEventListener("click", ()=>{
+    pickedLang = c.dataset.lang;
+    $("langChips").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x===c));
+  });
+});
+
+const lastWaterOf = p => { const w = S.waters.filter(x=>x.who===p.id); return w.length ? w[0].day : null; };
+function tempOf(p){
+  const lw = lastWaterOf(p);
+  if(!lw) return {cls:"frio", label:"sin riego", days:null};
+  const d = daysBetween(lw, todayK());
+  if(d<=7) return {cls:"calido", label:"cálido", days:d};
+  if(d<=21) return {cls:"tibio", label:"tibio", days:d};
+  return {cls:"frio", label:"frío", days:d};
+}
+
+function renderPeople(){
+  const el = $("peopleList");
+  if(!S.people.length){ el.innerHTML = `<p class="empty">El jardín está vacío. Planta abajo a la gente que no quieres perder.</p>`; return; }
+  const sorted = S.people.slice().sort((a,b)=>{
+    const ta=tempOf(a), tb=tempOf(b);
+    return (tb.days??999) - (ta.days??999);
+  });
+  el.innerHTML = sorted.map(p=>{
+    const t = tempOf(p);
+    const lang = LANGS.find(l=>l.id===p.lang);
+    const idea = lang ? lang.ideas[Math.floor(Math.random()*lang.ideas.length)] : null;
+    return `<div class="card">
+      <div class="c-head">
+        <div class="c-title">${esc(p.name)} <span style="font-weight:400;color:var(--ink3);font-size:14px">· ${esc(p.rel||"")}</span></div>
+        <span class="temp ${t.cls}">${t.label}${t.days!==null?` · ${t.days}d`:""}</span>
+      </div>
+      ${lang?`<div class="lang-tag" style="margin-top:8px">Le habla: ${lang.label}</div>`:""}
+      ${idea && t.cls!=="calido" ? `<div class="sugg">Riego sugerido: <b>${esc(idea)}</b></div>`:""}
+      ${p.date?`<div class="c-meta" style="margin-top:8px">Fecha marcada: ${p.date}</div>`:""}
+      <div class="c-foot"><span></span><button class="card-x" data-del="${p.id}">Quitar</button></div>
+    </div>`;
+  }).join("");
+  el.querySelectorAll("[data-del]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      if(confirm("¿Quitar a esta persona del jardín?")){
+        S.people = S.people.filter(x=>x.id != b.dataset.del);
+        save(); renderPeople(); renderWaterForm();
+      }
+    });
+  });
+}
+
+$("btnPlant").addEventListener("click", ()=>{
+  const name = $("pName").value.trim();
+  if(!name){ $("pName").focus(); return; }
+  S.people.push({id:Date.now(), name, rel:$("pRel").value.trim(), date:$("pDate").value||null, lang:pickedLang, createdAt:Date.now()});
+  save();
+  ["pName","pRel","pDate"].forEach(id=>$(id).value="");
+  pickedLang = null;
+  $("langChips").querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+  renderPeople(); renderWaterForm();
+  window.scrollTo({top:0});
+});
+
+function renderWaterForm(){
+  $("wWho").innerHTML = S.people.length
+    ? S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")
+    : `<option value="">— primero planta a alguien en Personas —</option>`;
+  updateSuggest();
+}
+function updateSuggest(){
+  const p = S.people.find(x=>x.id == $("wWho").value);
+  const lang = p && LANGS.find(l=>l.id===p.lang);
+  $("wSuggest").innerHTML = lang
+    ? `<div class="sugg" style="margin-top:-6px">A ${esc(p.name)} le habla <b>${lang.label}</b>: ${esc(lang.ideas[0])}.</div>` : "";
+}
+$("wWho").addEventListener("change", updateSuggest);
+
+$("btnWater").addEventListener("click", ()=>{
+  const who = $("wWho").value;
+  if(!who){ return; }
+  const what = $("wWhat").value.trim();
+  if(!what){ $("wWhat").focus(); return; }
+  S.waters.unshift({id:Date.now(), who:Number(who), what, day:todayK(), createdAt:Date.now()});
+  save();
+  $("wWhat").value = "";
+  renderWaters(); renderPeople();
+});
+
+function renderWaters(){
+  const el = $("waterLog");
+  if(!S.waters.length){ el.innerHTML = `<p class="empty">Ningún riego todavía. El jardín no se riega solo.</p>`; return; }
+  el.innerHTML = S.waters.slice(0,20).map(w=>{
+    const p = S.people.find(x=>x.id===w.who);
+    return `<div class="card">
+      <div class="c-head"><div class="c-title" style="font-size:16px">${p?esc(p.name):"—"}</div><div class="c-meta">${fmtDate(w.createdAt)}</div></div>
+      <p style="color:var(--ink2);font-size:15.5px;margin-top:6px">${esc(w.what)}</p>
+    </div>`;
+  }).join("");
+}
+
+/* la pausa */
+$("btnPause").addEventListener("click", ()=>{
+  S.pauses.unshift({id:Date.now(), day:todayK(), note:$("pauseNote").value.trim(), createdAt:Date.now()});
+  save();
+  $("pauseNote").value = "";
+  renderPauses();
+});
+function renderPauses(){
+  const days = new Set(S.pauses.map(p=>p.day));
+  $("pauseStreak").textContent = streakOf(days);
+  $("pToday").textContent = S.pauses.filter(p=>p.day===todayK()).length;
+  $("pTotal").textContent = S.pauses.length;
+  const w7 = addDays(todayK(),-6);
+  $("pWeek").textContent = S.pauses.filter(p=>p.day>=w7).length;
+  $("pauseLog").innerHTML = S.pauses.length
+    ? S.pauses.slice(0,12).map(p=>`<div class="card" style="padding:12px 16px"><div class="c-head"><span style="font-size:15px;color:var(--ink2)">✋ ${p.note?esc(p.note):"Pausa ganada"}</span><span class="c-meta">${fmtDate(p.createdAt)}</span></div></div>`).join("")
+    : `<p class="empty">La primera pausa ganada se registra sola cuando la vivas.</p>`;
+}
+
+initRooms();
+renderPeople(); renderWaterForm(); renderWaters(); renderPauses();
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CANON · Los clásicos, leídos</title>
+<meta name="description" content="Los siete clásicos que explican la naturaleza humana, en sesiones de 15 minutos con preguntas de margen. Forjada del bloque de Literatura e Historia.">
+<meta name="theme-color" content="#131e4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../forge.css">
+<style>
+  :root{ --rc:#3f7fd4; --rc-t:#7fb0f0; }
+  .bookrow{display:flex;gap:16px;align-items:stretch;border:1px solid var(--line-soft);border-radius:14px;background:var(--card);padding:16px;margin-bottom:12px}
+  .cover{
+    flex:0 0 64px;aspect-ratio:2/3;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:700;font-size:22px;color:#fff;
+    background:linear-gradient(160deg, var(--bc, var(--rc)) 0%, color-mix(in srgb, var(--bc, var(--rc)) 45%, #0d1637) 100%);
+    border:1px solid rgba(255,255,255,.3);
+    box-shadow:inset 3px 0 0 rgba(255,255,255,.25);
+  }
+  .binfo{flex:1;min-width:0}
+  .btitle{font-family:var(--display);font-size:18px;font-weight:600;line-height:1.25}
+  .bauthor{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-top:3px}
+  .bwhy{font-size:14px;color:var(--ink2);font-style:italic;margin-top:7px}
+  .margin-q{
+    border-left:2px solid var(--rc);padding:4px 0 4px 16px;margin-top:14px;
+    font-style:italic;font-size:16.5px;color:var(--ink);
+  }
+  .margin-q small{display:block;font-family:var(--mono);font-style:normal;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--rc-t);margin-bottom:4px;font-weight:600}
+  .quote-card{border:1px solid var(--line-soft);border-left:3px solid var(--rc);border-radius:10px;background:var(--card);padding:14px 16px;margin-bottom:10px}
+  .quote-card .q-text{font-style:italic;font-size:16px}
+  .quote-card .q-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-top:8px}
+</style>
+</head>
+<body>
+<svg id="stars" aria-hidden="true"></svg>
+<div class="rainbow"></div>
+<div class="wrap">
+
+  <header class="crown">
+    <a class="homelink" href="../">← Atanor</a>
+    <div class="orb-big">❧</div>
+    <h1>CANON</h1>
+    <div class="sub">Los clásicos, leídos · <b>Bloque VI · Literatura e Historia</b></div>
+  </header>
+
+  <nav class="rooms" aria-label="Secciones">
+    <button class="room active" data-room="leyendo"><span class="g">❧</span>Leyendo</button>
+    <button class="room" data-room="biblioteca"><span class="g">⌸</span>Biblioteca</button>
+    <button class="room" data-room="subrayados"><span class="g">❝</span>Subrayados</button>
+  </nav>
+
+  <!-- ============ LEYENDO ============ -->
+  <section class="panel active" id="panel-leyendo">
+    <div id="readingBody"></div>
+  </section>
+
+  <!-- ============ BIBLIOTECA ============ -->
+  <section class="panel" id="panel-biblioteca">
+    <div class="sec-head">
+      <div class="sec-num">Los siete del canon</div>
+      <h2 class="sec-title">La biblioteca</h2>
+      <p class="sec-sub">Historias y hechos que enseñan lo que ningún manual puede: <em>cómo somos de verdad.</em> Elige uno y hazlo tuyo a 15 minutos por día.</p>
+    </div>
+    <div id="libraryList"></div>
+  </section>
+
+  <!-- ============ SUBRAYADOS ============ -->
+  <section class="panel" id="panel-subrayados">
+    <div class="sec-head">
+      <div class="sec-num">Lo que se queda</div>
+      <h2 class="sec-title">Subrayados</h2>
+      <p class="sec-sub">Un libro sin subrayar se olvida. Guarda aquí las líneas que te encontraron.</p>
+    </div>
+    <div class="field"><label class="f-label" for="qBook">Libro</label><select id="qBook"></select></div>
+    <div class="field"><textarea id="qText" rows="3" placeholder="La línea, tal cual…"></textarea></div>
+    <div class="field"><input type="text" id="qPage" placeholder="Página o capítulo (opcional)"></div>
+    <button class="btn block" id="btnQuote">Guardar el subrayado</button>
+    <hr class="rule-double">
+    <div id="quotesList"></div>
+  </section>
+
+  <footer>
+    <p><em>«Lo esencial es invisible a los ojos.»</em> — Antoine de Saint-Exupéry, El Principito (1943).</p>
+    <p class="fmono">CANON · una app de ATANOR · Los siete del bloque VI de «50 Libros»<br>Todo vive en tu dispositivo</p>
+    <div class="rainbow"></div>
+  </footer>
+</div>
+
+<script src="../forge.js"></script>
+<script>
+const BOOKS = [
+  {id:"crimen", title:"Crimen y Castigo", author:"Fiódor Dostoyevski · 1866", color:"#b03a48", pages:560,
+   why:"Puedes construir el argumento más racional del mundo para justificarte — y tu conciencia no te va a dejar en paz.",
+   qs:["¿Qué me he justificado con lógica impecable que mi conciencia aún no me perdona?","¿En qué me creo, aunque sea un poco, 'por encima de la regla común'?","¿Qué castigo me estoy cobrando solo, sin que nadie me acuse?"]},
+  {id:"metamorfosis", title:"La Metamorfosis", author:"Franz Kafka · 1915", color:"#6a5a48", pages:120,
+   why:"¿Te siguen queriendo por quién eres — o por lo que aportas? Kafka pregunta sin anestesia.",
+   qs:["Si mañana no pudiera producir nada, ¿quién me seguiría tratando igual?","¿A quién de mi casa trato según su utilidad sin darme cuenta?","¿Qué parte de mí se está volviendo 'bicho' por no atenderla?"]},
+  {id:"principito", title:"El Principito", author:"Antoine de Saint-Exupéry · 1943", color:"#c9862a", pages:96,
+   why:"De adultos aprendemos a fijarnos en lo que se puede medir y contar — y se nos olvida lo esencial.",
+   qs:["¿Qué estoy midiendo en números que en realidad se mide en otra cosa?","¿Cuál es mi rosa — eso ordinario que mi tiempo volvió único?","¿Qué 'asunto de personas serias' me está robando lo esencial?"]},
+  {id:"ficciones", title:"Ficciones", author:"Jorge Luis Borges · 1944", color:"#7a5fae", pages:200,
+   why:"El tiempo, la identidad y el conocimiento son menos sólidos de lo que damos por hecho — y ese vértigo es el punto.",
+   qs:["¿Qué 'verdad' mía es solo el laberinto que mejor conozco?","Si mi memoria lo guardara todo, ¿qué no me atrevería a recordar?","¿Qué biblioteca infinita estoy hojeando (el feed) creyendo que busco algo?"]},
+  {id:"mil984", title:"1984", author:"George Orwell · 1949", color:"#4a5560", pages:330,
+   why:"Un poder que controla la información puede hacerte creer que la escasez y la guerra son inevitables. Distinguirlo te hace difícil de manipular.",
+   qs:["¿Qué 'inevitable' de mi época es en realidad una decisión de alguien?","¿En qué tema repito palabras que no elegí (mi neolengua heredada)?","¿Dónde acepto que 2+2=5 por no pelear con mi tribu?"]},
+  {id:"cienanos", title:"Cien Años de Soledad", author:"Gabriel García Márquez · 1967", color:"#3fae6a", pages:420,
+   why:"Siete generaciones repiten los mismos errores. Es difícil leerlo sin preguntarte qué patrón familiar repites tú.",
+   qs:["¿Qué patrón de mi familia estoy repitiendo con otro disfraz?","¿Cuál es mi 'hielo': el asombro que quiero volver a sentir?","¿Qué soledad elijo yo mismo mientras culpo al destino?"]},
+  {id:"sapiens", title:"Sapiens", author:"Yuval Noah Harari · 2011", color:"#3f7fd4", pages:490,
+   why:"El dinero, las naciones y las empresas funcionan porque millones creen en ellas a la vez. Ver las ficciones compartidas cambia cómo juegas.",
+   qs:["¿Qué ficción compartida gobierna mi semana (dinero, marca, título)?","Si nadie más creyera en mi 'estatus', ¿qué me quedaría?","¿Qué historia colectiva me conviene creer — y cuál me conviene soltar?"]}
+];
+const {S, save} = makeStore("atanor.canon.v1", {active:null, prog:{}, quotes:[]});
+const prog = id => S.prog[id] || (S.prog[id] = {page:0, sessions:[], startedAt:null, finishedAt:null});
+const bookOf = id => BOOKS.find(b=>b.id===id);
+
+/* ---------- leyendo ---------- */
+function readingDays(){ const set = new Set(); Object.values(S.prog).forEach(p=>p.sessions.forEach(s=>set.add(s.day))); return set; }
+function renderReading(){
+  const el = $("readingBody");
+  if(!S.active){
+    el.innerHTML = `<div class="plate">
+      <div class="p-over">El atril está vacío</div>
+      <div class="p-quote">Un clásico a la vez. Ve a la <b style="color:var(--rc-t)">Biblioteca</b> y pon uno en el atril.</div>
+    </div>
+    <div class="statgrid">
+      <div class="stat"><div class="n hot">${streakOf(readingDays())}</div><div class="d">racha lectora</div></div>
+      <div class="stat"><div class="n">${Object.values(S.prog).filter(p=>p.finishedAt).length}/7</div><div class="d">del canon leídos</div></div>
+      <div class="stat"><div class="n">${S.quotes.length}</div><div class="d">subrayados</div></div>
+    </div>`;
+    return;
+  }
+  const b = bookOf(S.active), p = prog(S.active);
+  const pct = Math.min(100, Math.round(p.page/b.pages*100));
+  const q = b.qs[p.sessions.length % b.qs.length];
+  el.innerHTML = `
+    <div class="bookrow" style="--bc:${b.color}">
+      <div class="cover">${b.title[0]}</div>
+      <div class="binfo">
+        <div class="btitle">${b.title}</div>
+        <div class="bauthor">${b.author}</div>
+        <div class="bar" style="margin-top:12px"><i style="width:${pct}%"></i></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--ink2);margin-top:6px">página ${p.page} de ~${b.pages} · <b style="color:var(--rc-t)">${pct}%</b></div>
+      </div>
+    </div>
+    <div class="statgrid">
+      <div class="stat"><div class="n hot">${streakOf(readingDays())}</div><div class="d">racha lectora</div></div>
+      <div class="stat"><div class="n">${p.sessions.length}</div><div class="d">sesiones</div></div>
+      <div class="stat"><div class="n">${p.sessions.reduce((a,s)=>a+s.mins,0)}</div><div class="d">minutos dentro</div></div>
+    </div>
+    <div class="margin-q"><small>Pregunta de margen · llévala a la sesión</small>${esc(q)}</div>
+    <div class="blocklabel">Registrar sesión</div>
+    <div class="field-row">
+      <div class="field"><label class="f-label" for="sMins">Minutos</label><input type="number" id="sMins" value="15" min="1"></div>
+      <div class="field"><label class="f-label" for="sPage">Llegué a la página</label><input type="number" id="sPage" min="0" value="${p.page||""}" placeholder="${p.page}"></div>
+    </div>
+    <button class="btn block" id="btnSession">Sellar la sesión de lectura</button>
+    <div class="btn-row">
+      <button class="btn ghost sm" id="btnFinish">Lo terminé ✦</button>
+      <button class="btn ghost sm" id="btnShelve">Devolver al estante</button>
+    </div>`;
+  $("btnSession").addEventListener("click", ()=>{
+    const mins = Math.max(1, Number($("sMins").value)||15);
+    const page = Math.max(p.page, Number($("sPage").value)||p.page);
+    p.page = page;
+    p.sessions.push({day:todayK(), mins, page, createdAt:Date.now()});
+    if(!p.startedAt) p.startedAt = Date.now();
+    save(); renderReading();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+  $("btnFinish").addEventListener("click", ()=>{
+    p.finishedAt = Date.now(); p.page = b.pages;
+    S.active = null; save(); renderReading(); renderLibrary();
+  });
+  $("btnShelve").addEventListener("click", ()=>{ S.active = null; save(); renderReading(); renderLibrary(); });
+}
+
+/* ---------- biblioteca ---------- */
+function renderLibrary(){
+  $("libraryList").innerHTML = BOOKS.map(b=>{
+    const p = S.prog[b.id];
+    const pct = p ? Math.min(100, Math.round(p.page/b.pages*100)) : 0;
+    const state = p && p.finishedAt ? "✦ LEÍDO" : (S.active===b.id ? "EN EL ATRIL" : (pct>0 ? pct+"%" : ""));
+    return `<div class="bookrow" style="--bc:${b.color}">
+      <div class="cover">${b.title[0]}</div>
+      <div class="binfo">
+        <div class="c-head"><div class="btitle">${b.title}</div><span class="c-meta" style="color:var(--rc-t)">${state}</span></div>
+        <div class="bauthor">${b.author} · ~${b.pages} págs</div>
+        <div class="bwhy">${b.why}</div>
+        <div class="btn-row" style="justify-content:flex-start;margin-top:12px">
+          ${S.active===b.id
+            ? `<span class="c-meta">leyéndolo ahora</span>`
+            : `<button class="btn sm" data-pick="${b.id}">${pct>0&&!(p&&p.finishedAt)?"Retomar":"Al atril"}</button>`}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  $("libraryList").querySelectorAll("[data-pick]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      S.active = btn.dataset.pick;
+      prog(S.active);
+      save(); renderLibrary(); renderReading();
+      document.querySelector('[data-room="leyendo"]').click();
+    });
+  });
+}
+
+/* ---------- subrayados ---------- */
+$("qBook").innerHTML = BOOKS.map(b=>`<option value="${b.id}">${b.title}</option>`).join("");
+$("btnQuote").addEventListener("click", ()=>{
+  const t = $("qText").value.trim();
+  if(!t){ $("qText").focus(); return; }
+  S.quotes.unshift({id:Date.now(), book:$("qBook").value, text:t, page:$("qPage").value.trim(), createdAt:Date.now()});
+  save();
+  $("qText").value=""; $("qPage").value="";
+  renderQuotes();
+});
+function renderQuotes(){
+  $("quotesList").innerHTML = S.quotes.length ? S.quotes.map(q=>{
+    const b = bookOf(q.book);
+    return `<div class="quote-card" style="border-left-color:${b?b.color:"var(--rc)"}">
+      <div class="q-text">«${esc(q.text)}»</div>
+      <div class="q-meta">${b?b.title:""}${q.page?" · "+esc(q.page):""} <button class="card-x" data-del="${q.id}" style="float:right">✕</button></div>
+    </div>`;
+  }).join("") : `<p class="empty">Sin subrayados todavía. La primera línea que te encuentre, tráela aquí.</p>`;
+  $("quotesList").querySelectorAll("[data-del]").forEach(b=>{
+    b.addEventListener("click", ()=>{ S.quotes = S.quotes.filter(q=>q.id!=b.dataset.del); save(); renderQuotes(); });
+  });
+}
+
+initRooms();
+renderReading(); renderLibrary(); renderQuotes();
+</script>
+</body>
+</html>
