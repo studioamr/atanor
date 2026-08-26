@@ -2,268 +2,217 @@
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>BÓVEDA · Págate primero</title>
-<meta name="description" content="La regla del décimo de Babilonia, el cazador de creencias de pobreza y tu bóveda proyectada a diez años. Forjada de Clason, Eker y Hill.">
-<meta name="theme-color" content="#131e4a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BÓVEDA — Una parte de todo lo que ganas es tuya</title>
+<meta name="description" content="La regla del décimo de Babilonia, el cazador de creencias de pobreza y tu bóveda proyectada a diez años con interés compuesto. Gratis.">
+<meta name="theme-color" content="#0a100c">
+<meta property="og:title" content="BÓVEDA — Una parte de todo lo que ganas es tuya">
+<meta property="og:description" content="Págate primero, caza tus creencias heredadas y proyecta tu bóveda a 10 años. Gratis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../forge.css">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{ --rc:#f0a01e; --rc-t:#f8c445; }
-  .tithe{
-    border:1px dashed var(--rc);border-radius:12px;background:rgba(240,160,30,.07);
-    padding:14px 16px;margin:14px 0;text-align:center;
-    font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink2);
+  :root{
+    --bg:#0f1712; --deep:#0a100c; --card:#141f18; --card2:#1c2b20;
+    --ink:#f0ead8; --ink2:#c6bd9f; --ink3:#7e8168;
+    --line:rgba(240,234,216,.24); --line-soft:rgba(240,234,216,.1);
+    --gold:#d4a833; --gold-hi:#eec75a;
+    --deco:"Poiret One", serif;
+    --serif:"EB Garamond", Georgia, serif;
+    --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
   }
-  .tithe b{color:var(--rc-t);font-size:19px}
-  .belief-old{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(242,239,228,.35);font-size:15.5px}
-  .belief-new{font-size:16px;margin-top:6px}
-  .belief-arrow{font-family:var(--mono);color:var(--rc-t);font-size:11.5px;margin:6px 0 2px}
-  .wish{
-    border:2px solid var(--rc);border-radius:16px;background:var(--card);
-    box-shadow:0 0 0 4px var(--bg-deep), 0 0 0 5px rgba(242,239,228,.28);
-    padding:20px;margin-bottom:22px;
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--deep);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--gold);color:#241d04}
+
+  .topbar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:linear-gradient(to bottom, rgba(10,16,12,.8), rgba(10,16,12,0))}
+  .brand{font-family:var(--deco);font-size:19px;letter-spacing:.3em;color:var(--gold-hi);text-decoration:none;text-transform:uppercase}
+  .topbar .side{display:flex;gap:10px;align-items:center}
+  .tlink{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:8px 10px}
+  .tlink:hover{color:#fff}
+  .open{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#241d04;text-decoration:none;background:var(--gold);border-radius:4px;padding:10px 16px;font-weight:600}
+  .open:hover{filter:brightness(1.1)}
+
+  /* ---------- hero: el zigurat ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+    background:
+      radial-gradient(ellipse 76% 46% at 50% 108%, rgba(212,168,51,.32) 0%, rgba(150,110,30,.14) 44%, transparent 70%),
+      linear-gradient(180deg, #131e16 0%, var(--bg) 55%, var(--deep) 100%);
   }
-  .wish .w-amount{font-family:var(--display);font-size:38px;font-weight:700;color:var(--rc-t);line-height:1.1}
-  .rangebox{display:flex;align-items:center;gap:14px}
-  input[type=range]{flex:1;accent-color:var(--rc)}
+  #dust{position:absolute;inset:0;pointer-events:none}
+  .zig{position:absolute;left:50%;bottom:0;transform:translateX(-50%);opacity:.95;pointer-events:none}
+  .hero-inner{position:relative;z-index:2;max-width:840px;padding:110px 24px 30svh}
+  .over{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+  .over b{color:var(--gold-hi);font-weight:600}
+  h1.mega{font-family:var(--deco);font-weight:400;font-size:clamp(52px,11vw,110px);line-height:1;letter-spacing:.16em;text-indent:.16em;color:var(--ink)}
+  h1.mega .g{color:var(--gold-hi)}
+  .tagline{font-style:italic;font-size:clamp(18px,2.8vw,24px);color:var(--ink2);margin-top:16px}
+  .sub{margin:18px auto 0;max-width:540px;color:var(--ink2);font-size:18px}
+  .sub b{color:var(--ink)}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-block;cursor:pointer;text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;background:var(--gold);color:#241d04;border:2px solid rgba(240,234,216,.5);border-radius:4px;padding:16px 30px;box-shadow:0 0 30px rgba(212,168,51,.25);transition:filter .15s}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.ghost{background:rgba(10,16,12,.5);color:var(--ink2);border:1px solid var(--line);box-shadow:none;font-weight:400}
+  .btn.ghost:hover{color:var(--gold-hi);border-color:var(--gold)}
+
+  section.block{max-width:1000px;margin:0 auto;padding:96px 24px;position:relative}
+  .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:14px;font-weight:600}
+  h2{font-family:var(--deco);font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:.08em}
+  h2 .g{color:var(--gold-hi)}
+  .lede{margin-top:18px;max-width:620px;color:var(--ink2);font-size:17.5px}
+  .lede b{color:var(--ink)}
+  hr.sep{border:none;border-top:3px double var(--line-soft);max-width:1000px;margin:0 auto}
+
+  /* demo del décimo */
+  .demo{
+    margin-top:44px;border:4px double var(--gold);border-radius:10px;background:var(--card);
+    padding:34px 28px;text-align:center;box-shadow:0 0 40px rgba(212,168,51,.12);
+  }
+  .demo label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+  .demo input{
+    width:min(320px,100%);background:var(--deep);color:var(--ink);text-align:center;
+    border:1px solid var(--line);border-radius:6px;
+    font-family:var(--mono);font-size:26px;padding:14px;
+  }
+  .demo input:focus{outline:none;border-color:var(--gold)}
+  .demo .claim{font-family:var(--deco);font-size:clamp(26px,5vw,44px);letter-spacing:.06em;color:var(--gold-hi);margin-top:22px;min-height:1.2em}
+  .demo .claim-sub{font-style:italic;color:var(--ink3);margin-top:6px;font-size:15.5px}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+  @media(max-width:760px){.pillars{grid-template-columns:1fr}}
+  .pillar{background:var(--card);border:1px solid var(--line-soft);border-radius:10px;padding:28px;position:relative}
+  .pillar::before{content:"";position:absolute;inset:8px;border:1px solid var(--line-soft);border-radius:6px;pointer-events:none}
+  .pillar .p-g{font-size:30px;color:var(--gold-hi)}
+  .pillar h3{font-family:var(--deco);font-weight:400;font-size:22px;letter-spacing:.08em;margin-top:12px}
+  .pillar p{color:var(--ink2);font-size:15px;margin-top:10px}
+  .pillar .p-b{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-top:14px;display:block}
+
+  .final{text-align:center;padding:110px 24px}
+  .final h2{max-width:20ch;margin:0 auto}
+  .micro{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-top:26px;line-height:2.2}
+  footer{border-top:3px double var(--line-soft);padding:30px 24px 44px;text-align:center;color:var(--ink3);font-size:13.5px}
+  footer .fmono{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
+  footer a{color:var(--gold-hi);text-decoration:none}
+  .honestline{max-width:600px;margin:40px auto 0;border-left:2px solid var(--gold);padding-left:18px;text-align:left;color:var(--ink3);font-size:14.5px}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<svg id="stars" aria-hidden="true"></svg>
-<div class="rainbow"></div>
-<div class="wrap">
 
-  <header class="crown">
-    <a class="homelink" href="../">← Atanor</a>
-    <div class="orb-big">🗝</div>
-    <h1>BÓVEDA</h1>
-    <div class="sub">Págate primero · <b>Bloque IV · Financiera</b></div>
-  </header>
-
-  <nav class="rooms" aria-label="Secciones">
-    <button class="room active" data-room="boveda"><span class="g">🜚</span>La Bóveda</button>
-    <button class="room" data-room="creencias"><span class="g">☍</span>Creencias</button>
-    <button class="room" data-room="futuro"><span class="g">✶</span>Futuro</button>
-  </nav>
-
-  <!-- ============ LA BÓVEDA ============ -->
-  <section class="panel active" id="panel-boveda">
-    <div class="plate">
-      <div class="p-over">Lo que guarda la bóveda</div>
-      <div class="p-big" id="vaultTotal">$0</div>
-      <div class="p-word">apartado antes de gastar</div>
-      <div class="p-quote">«Una parte de todo lo que ganas <b style="color:var(--rc-t)">es tuya para conservarla.»</b> — Arkad, el de Babilonia</div>
-    </div>
-
-    <div class="blocklabel">Llegó dinero · aplica la regla</div>
-    <div class="field-row">
-      <div class="field"><label class="f-label" for="incAmount">¿Cuánto llegó?</label><input type="number" id="incAmount" min="0" placeholder="0" inputmode="decimal"></div>
-      <div class="field" style="max-width:130px"><label class="f-label" for="tithePct">Tu décimo · %</label><input type="number" id="tithePct" min="1" max="90"></div>
-    </div>
-    <div class="tithe" id="titheLine">Escribe el ingreso y la bóveda reclama su parte.</div>
-    <div class="field"><input type="text" id="incNote" placeholder="¿De dónde vino? (opcional)"></div>
-    <button class="btn block" id="btnKeep">Apartar a la bóveda</button>
-
-    <div class="blocklabel">Movimientos</div>
-    <div id="vaultLog"></div>
-    <p class="fineprint">La regla de Clason: aparta primero, vive con el resto. Aquí solo registras lo apartado — el dinero real vive en tu cuenta o alcancía; esta bóveda es tu conteo de honor.</p>
-  </section>
-
-  <!-- ============ CREENCIAS ============ -->
-  <section class="panel" id="panel-creencias">
-    <div class="sec-head">
-      <div class="sec-num">El método Eker</div>
-      <h2 class="sec-title">El cazador de creencias</h2>
-      <p class="sec-sub">Muchas de tus ideas sobre el dinero no las elegiste: las absorbiste de niño. Cázalas, míralas a la cara — y reescríbelas.</p>
-    </div>
-    <div class="field"><label class="f-label" for="bOld">La creencia heredada<span class="hint">Tal cual suena en tu cabeza.</span></label><textarea id="bOld" rows="2" placeholder="«El dinero cambia a la gente…» / «Los ricos son…»"></textarea></div>
-    <div class="field"><label class="f-label" for="bFrom">¿De dónde la absorbiste?</label><input type="text" id="bFrom" placeholder="«Se decía en mi casa» / «me lo dijo…»"></div>
-    <div class="field"><label class="f-label" for="bNew">La reescritura<span class="hint">La versión que SÍ elegiste tú, con evidencia.</span></label><textarea id="bNew" rows="2" placeholder="«El dinero amplifica lo que ya eres…»"></textarea></div>
-    <button class="btn block" id="btnHunt">Cazar la creencia</button>
-    <hr class="rule-double">
-    <label class="f-label" style="margin-bottom:14px">Creencias cazadas</label>
-    <div id="beliefList"></div>
-  </section>
-
-  <!-- ============ FUTURO ============ -->
-  <section class="panel" id="panel-futuro">
-    <div class="sec-head">
-      <div class="sec-num">El deseo definido de Hill</div>
-      <h2 class="sec-title">El futuro de la bóveda</h2>
-    </div>
-
-    <div class="wish" id="wishBox"></div>
-
-    <div class="blocklabel">La proyección compuesta</div>
-    <div class="field-row">
-      <div class="field"><label class="f-label" for="pjMonthly">Aporte mensual<span class="hint" id="pjAvgHint"></span></label><input type="number" id="pjMonthly" min="0" placeholder="2000"></div>
-      <div class="field" style="max-width:190px"><label class="f-label">Rendimiento anual · <span id="rateLabel">8%</span></label>
-        <div class="rangebox"><input type="range" id="pjRate" min="0" max="15" step="0.5" value="8"></div>
-      </div>
-    </div>
-    <div class="statgrid">
-      <div class="stat"><div class="n" id="pj1">—</div><div class="d">año 1</div></div>
-      <div class="stat"><div class="n" id="pj5">—</div><div class="d">año 5</div></div>
-      <div class="stat"><div class="n hot" id="pj10">—</div><div class="d">año 10</div></div>
-    </div>
-    <div class="card" style="padding:14px"><svg id="pjChart" width="100%" viewBox="0 0 700 240" style="min-width:520px;display:block"></svg></div>
-    <div class="honest"><em>Nota honesta:</em> esto es aritmética de interés compuesto sobre el hábito de apartar, con la tasa que TÚ elijas — no es asesoría financiera ni promesa de rendimiento. El hábito es tuyo; el rendimiento, del mundo.</div>
-  </section>
-
-  <footer>
-    <p><em>«Parte de todo lo que ganas es tuya para conservarla.»</em> — George S. Clason, parafraseado.</p>
-    <p class="fmono">BÓVEDA · una app de ATANOR · Forjada de: El Hombre Más Rico de Babilonia · Los Secretos de la Mente Millonaria · Piensa y Hazte Rico<br>Todo vive en tu dispositivo</p>
-    <div class="rainbow"></div>
-  </footer>
+<div class="topbar">
+  <a class="brand" href="./">Bóveda</a>
+  <div class="side">
+    <a class="tlink" href="../">⚒ Atanor</a>
+    <a class="open" href="app.html">Abrir la bóveda →</a>
+  </div>
 </div>
 
-<script src="../forge.js"></script>
+<header class="hero">
+  <svg id="dust" aria-hidden="true"></svg>
+  <svg class="zig" width="min(680px,96vw)" viewBox="0 0 680 260" fill="none" aria-hidden="true">
+    <g stroke="#d4a833" stroke-width="2">
+      <rect x="40" y="200" width="600" height="60" fill="#101a13"/>
+      <rect x="110" y="150" width="460" height="50" fill="#121d15"/>
+      <rect x="180" y="105" width="320" height="45" fill="#141f17"/>
+      <rect x="250" y="65" width="180" height="40" fill="#162219"/>
+      <rect x="305" y="30" width="70" height="35" fill="#18251b"/>
+    </g>
+    <g stroke="rgba(212,168,51,.35)" stroke-width="1">
+      <line x1="70" y1="230" x2="610" y2="230"/><line x1="140" y1="175" x2="540" y2="175"/>
+      <line x1="210" y1="127" x2="470" y2="127"/><line x1="278" y1="85" x2="402" y2="85"/>
+    </g>
+    <rect x="330" y="42" width="20" height="23" fill="#eec75a"/>
+  </svg>
+  <div class="hero-inner">
+    <p class="over">Una app de Atanor · <b>Gratis</b></p>
+    <h1 class="mega">BÓVE<span class="g">DA</span></h1>
+    <p class="tagline">«Una parte de todo lo que ganas es tuya para conservarla.»</p>
+    <p class="sub">La mayoría gasta primero y guarda lo que sobra — que casi siempre es nada. <b>BÓVEDA</b> invierte el orden con la regla más vieja del dinero: <b>págate primero</b>, caza las creencias que heredaste y mira tu décimo componerse a diez años.</p>
+    <div class="cta-row">
+      <a class="btn" href="app.html">Abrir mi bóveda — gratis</a>
+      <a class="btn ghost" href="#decimo">Ver la regla</a>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="decimo">
+  <div class="reveal">
+    <p class="kicker">La regla de Arkad · Babilonia</p>
+    <h2>El décimo se aparta <span class="g">antes.</span></h2>
+    <p class="lede">No al final del mes. No «si sobra». <b>Antes.</b> Pruébalo ahora mismo — escribe lo último que te llegó:</p>
+  </div>
+  <div class="demo reveal">
+    <label>¿Cuánto llegó?</label>
+    <input type="number" id="demoInc" placeholder="5,000" inputmode="decimal">
+    <div class="claim" id="demoClaim">La bóveda reclama su parte</div>
+    <div class="claim-sub" id="demoSub">El 10% es tuyo para conservarlo — el resto, para vivir.</div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="block">
+  <div class="reveal">
+    <p class="kicker">Los tres pilares</p>
+    <h2>Tres salas dentro <span class="g">de la bóveda.</span></h2>
+  </div>
+  <div class="pillars reveal">
+    <div class="pillar"><div class="p-g">🜚</div><h3>La Bóveda</h3><p>Registra cada ingreso y aparta tu décimo (el % lo pones tú). El total crece a la vista — tu conteo de honor.</p><span class="p-b">Clason · El Hombre Más Rico de Babilonia</span></div>
+    <div class="pillar"><div class="p-g">☍</div><h3>El Cazador</h3><p>Las ideas sobre dinero que absorbiste de niño te sabotean en silencio. Cázalas, mira de dónde vinieron — y reescríbelas.</p><span class="p-b">Eker · Los Secretos de la Mente Millonaria</span></div>
+    <div class="pillar"><div class="p-g">✶</div><h3>El Futuro</h3><p>Tu deseo definido por escrito (cifra, fecha, a cambio de qué) y la proyección compuesta de tu hábito a 10 años.</p><span class="p-b">Hill · Piensa y Hazte Rico</span></div>
+  </div>
+  <div class="honestline reveal"><em style="color:var(--ink2)">Nota honesta:</em> BÓVEDA no toca tu dinero ni da asesoría de inversión. Es el hábito de apartar, contado con honor — el rendimiento que proyectes lo eliges tú.</div>
+</section>
+
+<section class="final">
+  <div class="reveal">
+    <h2>Empieza con el próximo peso <span class="g">que te llegue.</span></h2>
+    <div class="cta-row"><a class="btn" href="app.html">Apartar mi primer décimo</a></div>
+    <p class="micro">Gratis · Sin cuenta · Tu bóveda vive solo en tu dispositivo</p>
+  </div>
+</section>
+
+<footer>
+  <p><em>BÓVEDA</em> — una app de <a href="../">ATANOR</a>, la forja de Studio AMR.</p>
+  <p class="fmono">Bloque IV · Financiera · de «50 Libros que te van a cambiar la vida»</p>
+</footer>
+
 <script>
-const {S, save} = makeStore("atanor.boveda.v1", {keeps:[], beliefs:[], pct:10, wish:null, pjMonthly:null, pjRate:8});
-
-/* ---------- bóveda ---------- */
-function vaultTotal(){ return S.keeps.reduce((a,k)=>a+k.kept,0); }
-function renderVault(){
-  $("vaultTotal").textContent = fmtMoney(vaultTotal());
-  $("tithePct").value = S.pct;
-  $("vaultLog").innerHTML = S.keeps.length ? S.keeps.slice(0,25).map(k=>`
-    <div class="card" style="padding:12px 16px">
-      <div class="c-head">
-        <span style="font-size:15.5px">🜚 aparté <b style="color:var(--rc-t)">${fmtMoney(k.kept)}</b>${k.income?` <span style="color:var(--ink3)">de ${fmtMoney(k.income)}</span>`:""}${k.note?` · <em style="color:var(--ink3)">${esc(k.note)}</em>`:""}</span>
-        <span class="c-meta">${fmtDate(k.createdAt)}</span>
-      </div>
-    </div>`).join("") : `<p class="empty">La bóveda espera su primera moneda. La regla: primero tú.</p>`;
-  updateTithe();
-}
-function updateTithe(){
-  const inc = Number($("incAmount").value)||0;
-  const pct = Math.max(1, Math.min(90, Number($("tithePct").value)||S.pct));
-  $("titheLine").innerHTML = inc>0
-    ? `La bóveda reclama el ${pct}%: <b>${fmtMoney(inc*pct/100)}</b> — apártalo ANTES de gastar un peso.`
-    : "Escribe el ingreso y la bóveda reclama su parte.";
-}
-$("incAmount").addEventListener("input", updateTithe);
-$("tithePct").addEventListener("input", ()=>{ S.pct = Math.max(1, Math.min(90, Number($("tithePct").value)||10)); save(); updateTithe(); });
-$("btnKeep").addEventListener("click", ()=>{
-  const inc = Number($("incAmount").value)||0;
-  if(inc<=0){ $("incAmount").focus(); return; }
-  const kept = Math.round(inc*S.pct/100);
-  S.keeps.unshift({id:Date.now(), income:inc, kept, note:$("incNote").value.trim(), day:todayK(), createdAt:Date.now()});
-  save();
-  $("incAmount").value=""; $("incNote").value="";
-  renderVault(); renderFuture();
-});
-
-/* ---------- creencias ---------- */
-$("btnHunt").addEventListener("click", ()=>{
-  const old = $("bOld").value.trim(), nw = $("bNew").value.trim();
-  if(!old){ $("bOld").focus(); return; }
-  if(!nw){ $("bNew").focus(); return; }
-  S.beliefs.unshift({id:Date.now(), old, from:$("bFrom").value.trim(), nw, createdAt:Date.now()});
-  save();
-  ["bOld","bFrom","bNew"].forEach(id=>$(id).value="");
-  renderBeliefs();
-});
-function renderBeliefs(){
-  $("beliefList").innerHTML = S.beliefs.length ? S.beliefs.map(b=>`
-    <div class="card">
-      <div class="belief-old">${esc(b.old)}</div>
-      ${b.from?`<div class="c-meta" style="margin-top:4px">absorbida de: ${esc(b.from)}</div>`:""}
-      <div class="belief-arrow">↓ reescrita</div>
-      <div class="belief-new">${esc(b.nw)}</div>
-      <div class="c-foot"><span class="c-meta">${fmtDate(b.createdAt)}</span><button class="card-x" data-del="${b.id}">Borrar</button></div>
-    </div>`).join("") : `<p class="empty">Ninguna creencia cazada. La primera suele estar escondida en cómo hablaban de dinero en tu casa.</p>`;
-  $("beliefList").querySelectorAll("[data-del]").forEach(x=>{
-    x.addEventListener("click", ()=>{
-      if(confirm("¿Borrar esta creencia cazada?")){ S.beliefs = S.beliefs.filter(b=>b.id!=x.dataset.del); save(); renderBeliefs(); }
-    });
+"use strict";
+/* polvo de oro */
+(function(){
+  const svg = document.getElementById("dust");
+  const W = innerWidth, H = Math.max(500, innerHeight);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const r=(a,b)=>a+Math.random()*(b-a);
+  let h="";
+  for(let i=0;i<90;i++) h += `<circle cx="${r(0,W).toFixed(0)}" cy="${r(0,H).toFixed(0)}" r="${r(.4,1.3).toFixed(1)}" fill="#eec75a" opacity="${r(.08,.5).toFixed(2)}"/>`;
+  svg.innerHTML = h;
+})();
+/* demo del décimo */
+(function(){
+  const inp = document.getElementById("demoInc");
+  const claim = document.getElementById("demoClaim");
+  const sub = document.getElementById("demoSub");
+  const fmt = n => "$"+Number(n).toLocaleString("es-MX",{maximumFractionDigits:0});
+  inp.addEventListener("input", ()=>{
+    const v = Number(inp.value)||0;
+    if(v>0){
+      claim.textContent = "Aparta "+fmt(v*.1)+" — hoy";
+      sub.textContent = "Y en la app: eso mismo, cada vez que llegue dinero, con tu porcentaje y tu historial.";
+    } else {
+      claim.textContent = "La bóveda reclama su parte";
+      sub.textContent = "El 10% es tuyo para conservarlo — el resto, para vivir.";
+    }
   });
-}
-
-/* ---------- futuro ---------- */
-function renderWish(){
-  const w = S.wish;
-  $("wishBox").innerHTML = w ? `
-    <div class="p-over" style="font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:var(--rc-t);text-transform:uppercase;font-weight:600">Mi deseo definido</div>
-    <div class="w-amount">${fmtMoney(w.amount)}</div>
-    <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink2);text-transform:uppercase;margin-top:2px">antes del ${w.date}</div>
-    <p style="font-style:italic;color:var(--ink2);margin-top:10px">A cambio daré: ${esc(w.give)}</p>
-    <div class="c-foot"><span></span><button class="card-x" id="btnWishEdit">Reescribir</button></div>
-  ` : `
-    <div class="p-over" style="font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:var(--rc-t);text-transform:uppercase;font-weight:600">El deseo definido · Hill</div>
-    <p style="color:var(--ink2);font-size:15px;margin:10px 0 14px">Hill lo exige por escrito: la cifra exacta, la fecha límite y qué darás a cambio. Lo vago no se cumple.</p>
-    <div class="field"><input type="number" id="wAmount" placeholder="La cifra exacta (ej. 500000)"></div>
-    <div class="field"><input type="date" id="wDate"></div>
-    <div class="field"><input type="text" id="wGive" placeholder="¿Qué darás a cambio? (el servicio, el trabajo, la obra)"></div>
-    <button class="btn block" id="btnWishSave">Escribirlo con fuego</button>`;
-  const bs = $("btnWishSave");
-  if(bs) bs.addEventListener("click", ()=>{
-    const amount = Number($("wAmount").value)||0;
-    if(amount<=0){ $("wAmount").focus(); return; }
-    if(!$("wDate").value){ $("wDate").focus(); return; }
-    if(!$("wGive").value.trim()){ $("wGive").focus(); return; }
-    S.wish = {amount, date:$("wDate").value, give:$("wGive").value.trim()};
-    save(); renderWish();
-  });
-  const be = $("btnWishEdit");
-  if(be) be.addEventListener("click", ()=>{ S.wish = null; save(); renderWish(); });
-}
-
-function avgMonthly(){
-  const from = addDays(todayK(),-90);
-  const recent = S.keeps.filter(k=>k.day>=from);
-  if(!recent.length) return null;
-  return Math.round(recent.reduce((a,k)=>a+k.kept,0)/3);
-}
-function renderFuture(){
-  const avg = avgMonthly();
-  $("pjAvgHint").textContent = avg ? `Tu promedio real (90 días): ${fmtMoney(avg)}/mes.` : "Aún sin historial: escribe una cifra.";
-  if(S.pjMonthly===null && avg) S.pjMonthly = avg;
-  $("pjMonthly").value = S.pjMonthly ?? "";
-  $("pjRate").value = S.pjRate;
-  $("rateLabel").textContent = S.pjRate+"%";
-  drawProjection();
-}
-$("pjMonthly").addEventListener("input", ()=>{ S.pjMonthly = Number($("pjMonthly").value)||0; save(); drawProjection(); });
-$("pjRate").addEventListener("input", ()=>{ S.pjRate = Number($("pjRate").value); save(); $("rateLabel").textContent = S.pjRate+"%"; drawProjection(); });
-
-function drawProjection(){
-  const m = Number(S.pjMonthly)||0;
-  const r = (Number(S.pjRate)||0)/100/12;
-  const start = vaultTotal();
-  const val = months => {
-    let v = start;
-    for(let i=0;i<months;i++) v = v*(1+r) + m;
-    return v;
-  };
-  const flat = months => start + m*months;
-  $("pj1").textContent = fmtMoney(val(12));
-  $("pj5").textContent = fmtMoney(val(60));
-  $("pj10").textContent = fmtMoney(val(120));
-  // curva
-  const W=700,H=240,pL=76,pR=20,pT=14,pB=30;
-  const maxY = Math.max(1, val(120));
-  const X = mo => pL + (W-pL-pR)*mo/120;
-  const Y = v => H-pB - (H-pT-pB)*v/maxY;
-  let comp="", plain="";
-  for(let mo=0;mo<=120;mo+=4){
-    comp += `${mo?"L":"M"} ${X(mo).toFixed(1)} ${Y(val(mo)).toFixed(1)} `;
-    plain += `${mo?"L":"M"} ${X(mo).toFixed(1)} ${Y(flat(mo)).toFixed(1)} `;
-  }
-  const grid = [0.25,0.5,0.75,1].map(f=>`<line x1="${pL}" y1="${Y(maxY*f)}" x2="${W-pR}" y2="${Y(maxY*f)}" stroke="rgba(242,239,228,.09)"/><text x="${pL-8}" y="${Y(maxY*f)+3}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8394c8">${maxY*f>=1e6?(maxY*f/1e6).toFixed(1)+"M":Math.round(maxY*f/1000)+"k"}</text>`).join("");
-  const xl = [0,2,5,10].map(y=>`<text x="${X(y*12)}" y="${H-10}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8394c8">${y===0?"hoy":"año "+y}</text>`).join("");
-  $("pjChart").innerHTML = `${grid}${xl}
-    <path d="${plain}" fill="none" stroke="#8394c8" stroke-width="1.4" stroke-dasharray="4 5"/>
-    <path d="${comp}" fill="none" stroke="#f0a01e" stroke-width="2.4"/>
-    <text x="${W-pR}" y="${Y(val(120))-8}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#f8c445">CON INTERÉS</text>
-    <text x="${W-pR}" y="${Y(flat(120))+14}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#8394c8">SOLO GUARDADO</text>`;
-}
-
-initRooms(r=>{ if(r==="futuro") renderFuture(); });
-renderVault(); renderBeliefs(); renderWish(); renderFuture();
+})();
+(function(){
+  const io = new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FARO · Trabajo que ilumina</title>
+<meta name="description" content="Sesiones de trabajo profundo con ritual de entrada, bandeja GTD para vaciar la cabeza y tu semana medida en horas de valor real. Forjada de Newport, Allen y Cialdini.">
+<meta name="theme-color" content="#131e4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Eczar:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../forge.css">
+<style>
+  :root{ --rc:#e8821e; --rc-t:#f5a94e; }
+  .timerbox{
+    border:2px solid var(--rc);border-radius:20px;background:var(--card);
+    box-shadow:0 0 0 4px var(--bg-deep), 0 0 0 5px rgba(242,239,228,.28), 0 0 40px rgba(232,130,30,.15);
+    text-align:center;padding:34px 22px;margin-bottom:24px;
+  }
+  .t-count{font-family:var(--mono);font-size:64px;font-weight:600;line-height:1;color:var(--rc-t);letter-spacing:.04em}
+  .t-goal{font-style:italic;color:var(--ink2);font-size:16.5px;margin-top:10px}
+  .beam{
+    height:8px;border-radius:4px;background:var(--card-2);overflow:hidden;margin-top:20px;position:relative;
+  }
+  .beam i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--rc),var(--rc-t));border-radius:4px;transition:width 1s linear}
+  .dur-row{display:flex;gap:8px;justify-content:center;margin:14px 0}
+  .weekbars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;margin-top:20px}
+  .wb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+  .wb .col{width:100%;max-width:44px;background:var(--card-2);border-radius:6px 6px 0 0;position:relative;overflow:hidden;flex:1;display:flex;align-items:flex-end}
+  .wb .fill{width:100%;background:linear-gradient(180deg,var(--rc-t),var(--rc));border-radius:6px 6px 0 0}
+  .wb .lbl{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+  .wb .val{font-family:var(--mono);font-size:9.5px;color:var(--ink2)}
+  .inbox-item{display:flex;gap:10px;align-items:center;border:1px solid var(--line-soft);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+  .inbox-item .txt{flex:1;min-width:180px;font-size:16px}
+  .mini{appearance:none;cursor:pointer;background:var(--bg-deep);border:1px solid var(--line-soft);border-radius:14px;color:var(--ink2);font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px}
+  .mini:hover{border-color:var(--rc);color:var(--ink)}
+  li.donext{text-decoration:line-through;color:var(--ink3)}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<svg id="stars" aria-hidden="true"></svg>
+<div class="rainbow"></div>
+<div class="wrap">
+
+  <header class="crown">
+    <a class="homelink" href="./">← Página</a>
+    <div class="orb-big">☄</div>
+    <h1>FARO</h1>
+    <div class="sub">Trabajo que ilumina · <b>Bloque III · Profesional</b></div>
+  </header>
+
+  <nav class="rooms" aria-label="Secciones">
+    <button class="room active" data-room="foco"><span class="g">☄</span>Foco</button>
+    <button class="room" data-room="bandeja"><span class="g">☰</span>Bandeja</button>
+    <button class="room" data-room="semana"><span class="g">▦</span>Semana</button>
+  </nav>
+
+  <!-- ============ FOCO ============ -->
+  <section class="panel active" id="panel-foco">
+    <div id="focusSetup">
+      <div class="plate">
+        <div class="p-over">La ley de Newport</div>
+        <div class="p-quote">«Estar ocupado no es trabajar. <b style="color:var(--rc-t)">Lo que produce valor exige concentración total.»</b></div>
+      </div>
+      <div class="field">
+        <label class="f-label" for="fGoal">Una sola meta para esta sesión<span class="hint">Si son dos, no es trabajo profundo.</span></label>
+        <input type="text" id="fGoal" placeholder="«Terminar la propuesta / grabar el video / resolver el bug»">
+      </div>
+      <label class="f-label">Duración</label>
+      <div class="dur-row">
+        <button class="chip" data-mins="25">25 min</button>
+        <button class="chip on" data-mins="50">50 min</button>
+        <button class="chip" data-mins="90">90 min</button>
+      </div>
+      <label class="f-label" style="margin-top:14px">El ritual de entrada</label>
+      <button class="check-item" id="r1"><span class="ring"></span>El teléfono está en otra habitación</button>
+      <button class="check-item" id="r2"><span class="ring"></span>Solo está abierta la herramienta que necesito</button>
+      <button class="check-item" id="r3"><span class="ring"></span>Nadie va a interrumpir en este bloque</button>
+      <button class="btn block" id="btnStart" style="margin-top:16px" disabled>Encender el faro</button>
+    </div>
+
+    <div id="focusRun" class="hidden">
+      <div class="timerbox">
+        <div class="p-over" style="font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:var(--rc-t);text-transform:uppercase">Faro encendido</div>
+        <div class="t-count" id="tCount">50:00</div>
+        <div class="t-goal" id="tGoal"></div>
+        <div class="beam"><i id="tBeam" style="width:0%"></i></div>
+        <div class="btn-row">
+          <button class="btn" id="btnDone">Terminé la meta</button>
+          <button class="btn ghost" id="btnAbort">Apagar sin terminar</button>
+        </div>
+      </div>
+      <p class="fineprint" style="text-align:center">Si terminas antes del tiempo, cuenta completo: el faro premia la meta, no la silla.</p>
+    </div>
+
+    <div class="blocklabel">Sesiones de hoy</div>
+    <div id="todaySessions"></div>
+  </section>
+
+  <!-- ============ BANDEJA ============ -->
+  <section class="panel" id="panel-bandeja">
+    <div class="sec-head">
+      <div class="sec-num">El método Allen</div>
+      <h2 class="sec-title">La bandeja</h2>
+      <p class="sec-sub">Tu cabeza no está hecha para recordar cien pendientes: está hecha para <em>resolver</em>. Vacíala aquí — y decide una sola vez.</p>
+    </div>
+    <div class="field-row" style="margin-bottom:18px">
+      <input type="text" id="inboxInput" placeholder="Suelta lo que traes en la cabeza…" style="flex:3">
+      <button class="btn sm" id="btnCapture" style="flex:1">Capturar</button>
+    </div>
+    <div class="blocklabel">Sin decidir</div>
+    <div id="inboxList"></div>
+    <div class="blocklabel">Decidido · pendientes</div>
+    <div id="nextList"></div>
+  </section>
+
+  <!-- ============ SEMANA ============ -->
+  <section class="panel" id="panel-semana">
+    <div class="sec-head">
+      <div class="sec-num">La medida honesta</div>
+      <h2 class="sec-title">Tu semana en horas de valor</h2>
+      <p class="sec-sub">No cuentes horas ocupadas: cuenta horas de faro encendido.</p>
+    </div>
+    <div class="statgrid">
+      <div class="stat"><div class="n hot" id="sWeekH">0h</div><div class="d">esta semana</div></div>
+      <div class="stat"><div class="n" id="sStreak">0</div><div class="d">racha de días</div></div>
+      <div class="stat"><div class="n" id="sTotal">0</div><div class="d">sesiones totales</div></div>
+    </div>
+    <div class="field-row" style="align-items:center;margin-bottom:6px">
+      <label class="f-label" style="margin:0">Meta semanal (horas)</label>
+      <input type="number" id="weekGoal" min="1" max="80" style="max-width:110px">
+    </div>
+    <div class="bar" style="margin-top:8px"><i id="weekBar" style="width:0%"></i></div>
+    <div class="weekbars" id="weekBars"></div>
+  </section>
+
+  <footer>
+    <p><em>«Lo que se mide con honestidad, mejora. Lo que se disfraza de ocupación, no.»</em></p>
+    <p class="fmono">FARO · una app de ATANOR · Forjada de: Enfócate (Deep Work) · Organízate con Eficacia · Influencia<br>Todo vive en tu dispositivo</p>
+    <div class="rainbow"></div>
+  </footer>
+</div>
+
+<script src="../forge.js"></script>
+<script>
+const {S, save} = makeStore("atanor.faro.v1", {sessions:[], inbox:[], next:[], weekGoal:10, running:null});
+
+/* ---------- foco ---------- */
+let mins = 50, tick = null;
+document.querySelectorAll("[data-mins]").forEach(c=>{
+  c.addEventListener("click", ()=>{
+    mins = Number(c.dataset.mins);
+    document.querySelectorAll("[data-mins]").forEach(x=>x.classList.toggle("on", x===c));
+  });
+});
+["r1","r2","r3"].forEach(id=>{
+  $(id).addEventListener("click", ()=>{ $(id).classList.toggle("on"); checkReady(); });
+});
+function checkReady(){
+  $("btnStart").disabled = !["r1","r2","r3"].every(id=>$(id).classList.contains("on"));
+}
+$("btnStart").addEventListener("click", ()=>{
+  const goal = $("fGoal").value.trim();
+  if(!goal){ $("fGoal").focus(); return; }
+  S.running = {start: Date.now(), mins, goal};
+  save(); showRun();
+});
+function showRun(){
+  $("focusSetup").classList.add("hidden");
+  $("focusRun").classList.remove("hidden");
+  $("tGoal").textContent = "» " + S.running.goal;
+  clearInterval(tick);
+  tick = setInterval(update, 1000);
+  update();
+}
+function update(){
+  if(!S.running) return;
+  const total = S.running.mins*60;
+  const gone = Math.floor((Date.now()-S.running.start)/1000);
+  const left = Math.max(0, total-gone);
+  const m = String(Math.floor(left/60)).padStart(2,"0"), s = String(left%60).padStart(2,"0");
+  $("tCount").textContent = m+":"+s;
+  $("tBeam").style.width = Math.min(100, gone/total*100)+"%";
+  document.title = left>0 ? `${m}:${s} · FARO` : "✦ FARO · ¡sella la sesión!";
+  if(left===0){ clearInterval(tick); beep(); }
+}
+function beep(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = 660; g.gain.value = .12;
+    o.start(); o.stop(ctx.currentTime + .6);
+  }catch(e){}
+}
+function endSession(completed){
+  if(!S.running) return;
+  const gone = Math.round((Date.now()-S.running.start)/60000);
+  const credited = completed ? S.running.mins : Math.min(gone, S.running.mins);
+  if(credited >= 1){
+    S.sessions.unshift({id:Date.now(), day:todayK(), mins:credited, goal:S.running.goal, completed, createdAt:Date.now()});
+  }
+  S.running = null;
+  save();
+  document.title = "FARO · Trabajo que ilumina";
+  clearInterval(tick);
+  $("focusRun").classList.add("hidden");
+  $("focusSetup").classList.remove("hidden");
+  $("fGoal").value = "";
+  ["r1","r2","r3"].forEach(id=>$(id).classList.remove("on"));
+  checkReady();
+  renderToday(); renderWeek();
+}
+$("btnDone").addEventListener("click", ()=>endSession(true));
+$("btnAbort").addEventListener("click", ()=>{ if(confirm("¿Apagar el faro sin terminar? Se acreditan solo los minutos reales.")) endSession(false); });
+
+function renderToday(){
+  const t = S.sessions.filter(s=>s.day===todayK());
+  $("todaySessions").innerHTML = t.length
+    ? t.map(s=>`<div class="card" style="padding:12px 16px"><div class="c-head"><span style="font-size:15.5px">${s.completed?"✦":"◦"} ${esc(s.goal)}</span><span class="c-meta">${s.mins} min</span></div></div>`).join("")
+    : `<p class="empty">El faro sigue apagado hoy. Una sesión de 25 basta para encenderlo.</p>`;
+}
+
+/* ---------- bandeja ---------- */
+$("btnCapture").addEventListener("click", capture);
+$("inboxInput").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); capture(); }});
+function capture(){
+  const t = $("inboxInput").value.trim();
+  if(!t){ $("inboxInput").focus(); return; }
+  S.inbox.unshift({id:Date.now(), text:t});
+  save(); $("inboxInput").value=""; renderInbox();
+}
+function renderInbox(){
+  const el = $("inboxList");
+  el.innerHTML = S.inbox.length ? S.inbox.map(i=>`
+    <div class="inbox-item">
+      <span class="txt">${esc(i.text)}</span>
+      <button class="mini" data-act="do" data-id="${i.id}">⚡ ≤2 min · lo hice ya</button>
+      <button class="mini" data-act="defer" data-id="${i.id}">→ pendiente</button>
+      <button class="mini" data-act="delegate" data-id="${i.id}">↗ delegado</button>
+      <button class="mini" data-act="drop" data-id="${i.id}">✕</button>
+    </div>`).join("") : `<p class="empty">Bandeja vacía. Cabeza ligera.</p>`;
+  el.querySelectorAll(".mini").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const i = S.inbox.find(x=>x.id==b.dataset.id);
+      S.inbox = S.inbox.filter(x=>x.id!=b.dataset.id);
+      if(b.dataset.act==="defer") S.next.unshift({id:i.id, text:i.text, done:false});
+      if(b.dataset.act==="delegate") S.next.unshift({id:i.id, text:"(delegado) "+i.text, done:false});
+      save(); renderInbox(); renderNext();
+    });
+  });
+}
+function renderNext(){
+  const el = $("nextList");
+  el.innerHTML = S.next.length ? S.next.map(n=>`
+    <button class="check-item ${n.done?"on":""}" data-id="${n.id}">
+      <span class="ring"></span><span style="${n.done?"text-decoration:line-through;color:var(--ink3)":""}">${esc(n.text)}</span>
+      <span class="tail" data-x="${n.id}">✕</span>
+    </button>`).join("") : `<p class="empty">Nada decidido aún.</p>`;
+  el.querySelectorAll(".check-item").forEach(c=>{
+    c.addEventListener("click", e=>{
+      if(e.target.dataset.x){ S.next = S.next.filter(x=>x.id!=e.target.dataset.x); save(); renderNext(); return; }
+      const n = S.next.find(x=>x.id==c.dataset.id);
+      n.done = !n.done; save(); renderNext();
+    });
+  });
+}
+
+/* ---------- semana ---------- */
+$("weekGoal").addEventListener("change", ()=>{
+  S.weekGoal = Math.max(1, Number($("weekGoal").value)||10);
+  save(); renderWeek();
+});
+function renderWeek(){
+  $("weekGoal").value = S.weekGoal;
+  const days = [];
+  for(let i=6;i>=0;i--) days.push(addDays(todayK(),-i));
+  const perDay = days.map(d=>S.sessions.filter(s=>s.day===d).reduce((a,s)=>a+s.mins,0));
+  const weekMin = perDay.reduce((a,b)=>a+b,0);
+  $("sWeekH").textContent = (weekMin/60).toFixed(1)+"h";
+  $("sTotal").textContent = S.sessions.length;
+  $("sStreak").textContent = streakOf(new Set(S.sessions.map(s=>s.day)));
+  $("weekBar").style.width = Math.min(100, weekMin/(S.weekGoal*60)*100)+"%";
+  const max = Math.max(60, ...perDay);
+  const names = ["L","M","M","J","V","S","D"];
+  $("weekBars").innerHTML = days.map((d,i)=>{
+    const dow = (fromKey(d).getDay()+6)%7;
+    return `<div class="wb">
+      <span class="val">${perDay[i]?Math.round(perDay[i]/6)/10+"h":""}</span>
+      <div class="col"><div class="fill" style="height:${perDay[i]/max*100}%"></div></div>
+      <span class="lbl">${names[dow]}</span>
+    </div>`;
+  }).join("");
+}
+
+initRooms(r=>{ if(r==="semana") renderWeek(); });
+if(S.running) showRun();
+renderToday(); renderInbox(); renderNext(); renderWeek();
+</script>
+</body>
+</html>

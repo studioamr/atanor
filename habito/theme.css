@@ -1,0 +1,31 @@
+/* HÁBITO · La Fragua — carbón, brasa y hierro */
+:root{
+  --bg:#170c09;
+  --bg-deep:#0e0705;
+  --card:#211008;
+  --card-2:#2d1810;
+  --ink:#f4e8dc;
+  --ink2:#d9b8a3;
+  --ink3:#97705a;
+  --line:rgba(244,232,220,.24);
+  --line-soft:rgba(244,232,220,.1);
+  --rc:#e04430;
+  --rc-t:#ff8258;
+  --display:"Alfa Slab One", "Eczar", Georgia, serif;
+}
+body{
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 112%, rgba(255,140,60,.28) 0%, rgba(200,70,30,.14) 42%, rgba(0,0,0,0) 72%),
+    radial-gradient(ellipse at 50% -10%, #241009 0%, var(--bg) 45%, var(--bg-deep) 100%) fixed;
+}
+/* las estrellas se vuelven chispas de fragua */
+#stars{filter:sepia(1) saturate(4) hue-rotate(-22deg) brightness(1.1);opacity:.6}
+.crown h1{font-weight:400;letter-spacing:.05em;text-indent:.05em;font-size:36px}
+.crown .orb-big{box-shadow:0 0 0 4px var(--bg-deep), 0 0 0 5.5px rgba(244,232,220,.35), 0 0 34px rgba(224,68,48,.5)}
+.sec-title{font-weight:400;letter-spacing:.02em}
+.plate{border-radius:10px}
+.card,.check-item{border-radius:8px}
+.btn{border-radius:8px;border-width:2px}
+.room{border-radius:8px}
+.streak-num,.stat .n{font-weight:400}
+input[type=text],input[type=number],input[type=date],textarea,select{border-radius:8px}

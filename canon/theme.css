@@ -1,0 +1,41 @@
+/* CANON · La Biblioteca — papel viejo, cuero borgoña, imprenta del XVII */
+:root{
+  --bg:#f2e9d7;
+  --bg-deep:#e8dbc2;
+  --card:#faf4e5;
+  --card-2:#efe3cb;
+  --ink:#382d20;
+  --ink2:#6b5a44;
+  --ink3:#9c8a6e;
+  --line:rgba(56,45,32,.32);
+  --line-soft:rgba(56,45,32,.13);
+  --rc:#8c2f39;
+  --rc-t:#701f2a;
+  --lamp:#2e5941;
+  --display:"IM Fell English", "IM Fell English SC", Georgia, serif;
+}
+body{
+  background:
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(46,89,65,.09) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 40% at 6% 100%, rgba(140,47,57,.08) 0%, transparent 55%),
+    var(--bg) fixed;
+}
+#stars{display:none}
+.crown h1{letter-spacing:.1em;text-indent:.1em}
+.crown .orb-big{color:#fff}
+.gearbtn,a.homelink{background:rgba(250,244,229,.75)}
+nav.rooms{background:linear-gradient(to bottom, var(--bg) 0%, rgba(242,233,215,.94) 78%, rgba(242,233,215,0))}
+@media(max-width:700px){ nav.rooms{background:rgba(250,244,229,.97)} }
+.card,.check-item,.plate,.streak-plate,.stat,.bookrow,.quote-card{box-shadow:0 2px 8px rgba(56,45,32,.08)}
+.btn{box-shadow:0 3px 10px rgba(140,47,57,.28)}
+.btn.ghost{color:var(--ink2)}
+.empty{color:var(--ink3)}
+/* lomos sobre papel, no sobre cobalto */
+.cover{
+  background:linear-gradient(160deg, var(--bc, var(--rc)) 0%, color-mix(in srgb, var(--bc, var(--rc)) 55%, #241a10) 100%) !important;
+  border:1px solid rgba(56,45,32,.35) !important;
+  box-shadow:inset 3px 0 0 rgba(250,244,229,.35) !important;
+}
+.blocklabel{color:var(--rc-t)}
+.margin-q{color:var(--ink)}
+.margin-q small{color:var(--rc-t)}

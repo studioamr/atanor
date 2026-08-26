@@ -1,0 +1,37 @@
+/* VÍNCULO · El Jardín — crema floral victoriano, rosa profundo y verde tallo */
+:root{
+  --bg:#faf3ec;
+  --bg-deep:#f2e5da;
+  --card:#fffdf9;
+  --card-2:#fbeee4;
+  --ink:#3c2531;
+  --ink2:#7c5265;
+  --ink3:#a9838f;
+  --line:rgba(60,37,49,.3);
+  --line-soft:rgba(60,37,49,.12);
+  --rc:#c94277;
+  --rc-t:#a82c60;
+  --leaf:#5e7d4a;
+  --display:"Playfair Display", Georgia, serif;
+}
+body{
+  background:
+    radial-gradient(ellipse 60% 40% at 12% 6%, rgba(201,66,119,.09) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 36% at 90% 12%, rgba(94,125,74,.1) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 96%, rgba(201,66,119,.07) 0%, transparent 60%),
+    var(--bg) fixed;
+}
+#stars{display:none}
+.crown h1{font-weight:700;letter-spacing:.06em;text-indent:.06em}
+.crown .orb-big{color:#fff}
+.gearbtn,a.homelink{background:rgba(255,253,249,.7)}
+nav.rooms{background:linear-gradient(to bottom, var(--bg) 0%, rgba(250,243,236,.94) 78%, rgba(250,243,236,0))}
+@media(max-width:700px){ nav.rooms{background:rgba(255,253,249,.96)} }
+.card,.check-item,.plate,.streak-plate,.stat{box-shadow:0 2px 10px rgba(60,37,49,.06)}
+.btn{box-shadow:0 3px 12px rgba(168,44,96,.28)}
+.btn.ghost{color:var(--ink2)}
+/* temperatura legible sobre claro */
+.temp.calido{background:rgba(94,125,74,.14);color:#41613a;border:1px solid rgba(94,125,74,.45)}
+.temp.tibio{background:rgba(196,138,20,.13);color:#8a6210;border:1px solid rgba(196,138,20,.45)}
+.temp.frio{background:rgba(70,110,180,.12);color:#38598c;border:1px solid rgba(70,110,180,.4)}
+.empty{color:var(--ink3)}

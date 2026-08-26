@@ -1,0 +1,29 @@
+/* FARO · El Mar Nocturno — azul marino, haz ámbar, señalética */
+:root{
+  --bg:#0a1420;
+  --bg-deep:#060d16;
+  --card:#101f30;
+  --card-2:#17293d;
+  --ink:#eef4f8;
+  --ink2:#a8c0d4;
+  --ink3:#5f7d96;
+  --line:rgba(238,244,248,.24);
+  --line-soft:rgba(238,244,248,.1);
+  --rc:#f5b83d;
+  --rc-t:#ffd47a;
+  --display:"Archivo Black", "Eczar", sans-serif;
+}
+body{
+  background:
+    radial-gradient(ellipse 100% 46% at 50% -8%, #14273c 0%, transparent 60%),
+    linear-gradient(180deg, #0d1a2a 0%, var(--bg) 46%, var(--bg-deep) 100%) fixed;
+}
+.crown h1{font-weight:400;letter-spacing:.16em;text-indent:.16em;font-size:30px;text-transform:uppercase}
+.sec-title{font-weight:400;letter-spacing:.06em;font-size:24px;text-transform:uppercase}
+.streak-num,.stat .n,.ic-num{font-weight:400}
+/* el ámbar pide texto oscuro */
+.btn{color:#241804}
+.btn.ghost{color:var(--ink2)}
+.room.active{color:#241804}
+.crown .orb-big{color:#241804;box-shadow:0 0 0 4px var(--bg-deep), 0 0 0 5.5px rgba(238,244,248,.35), 0 0 30px rgba(245,184,61,.45)}
+.subroom.active{color:#241804}

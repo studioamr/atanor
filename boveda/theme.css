@@ -1,0 +1,30 @@
+/* BÓVEDA · Babilonia — verde bóveda, oro metálico, déco de banco antiguo */
+:root{
+  --bg:#0f1712;
+  --bg-deep:#0a100c;
+  --card:#141f18;
+  --card-2:#1c2b20;
+  --ink:#f0ead8;
+  --ink2:#c6bd9f;
+  --ink3:#7e8168;
+  --line:rgba(240,234,216,.24);
+  --line-soft:rgba(240,234,216,.1);
+  --rc:#d4a833;
+  --rc-t:#eec75a;
+  --display:"Poiret One", "Eczar", serif;
+}
+body{
+  background:
+    radial-gradient(ellipse 80% 42% at 50% -8%, #17251c 0%, transparent 60%),
+    linear-gradient(180deg, #121c15 0%, var(--bg) 50%, var(--bg-deep) 100%) fixed;
+}
+#stars{filter:sepia(1) saturate(2.6) hue-rotate(8deg);opacity:.5}
+.crown h1{font-weight:400;letter-spacing:.34em;text-indent:.34em;font-size:34px}
+.sec-title{font-weight:400;letter-spacing:.14em}
+.crown .orb-big{color:#241d04;box-shadow:0 0 0 4px var(--bg-deep), 0 0 0 5.5px rgba(240,234,216,.35), 0 0 30px rgba(212,168,51,.4)}
+.btn{color:#241d04}
+.btn.ghost{color:var(--ink2)}
+.room.active{color:#241d04}
+.plate{border-style:double;border-width:4px}
+.stat .n.hot,.streak-num{color:var(--rc-t)}
+.plate .p-big{letter-spacing:.04em}
